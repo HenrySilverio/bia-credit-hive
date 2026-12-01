@@ -1,70 +1,26 @@
-# Levar o pacote das Ondas 1 e 2 (com a correção do Vault) para o repositório do plugin
+Ok, então a próxima PR leva só o README, a partir da `main`.
 
-Tudo no **Git Bash**, com Node LTS 22 ou 24. Arquivos usados (deixe em `~/Downloads`):
-
-- `bia-credit-hive-plugin.zip`: o pacote da marca, sem pasta de topo (igual à raiz do repositório)
-- `atualizar-plugin-json.mjs`: ajusta só a descrição do `plugin.json` (comandos nas duas formas)
-
-O pacote só **acrescenta e altera** arquivos; nada do repositório é apagado. O `plugin.json` do repositório fica:
-a versão é do release-please.
-
-## 1. Branch nova a partir da main
+Na raiz do clone, no Git Bash (ajuste o caminho do zip):
 
 ```bash
-cd ~/caminho/do/clone/bia-credit-hive-plugin
-git switch main
-git pull
-git status --short                      # tem de sair vazio; se não, guarde ou descarte antes
-git switch -c feat/ondas-1-e-2
+git checkout main && git pull
+git checkout -b docs/readme-por-perfil
+rm -rf /tmp/hive-readme && unzip -q ~/Downloads/bia-credit-hive-readme.zip -d /tmp/hive-readme
+cp /tmp/hive-readme/README.md .
+cp /tmp/hive-readme/docs/assets/terminal-light.svg /tmp/hive-readme/docs/assets/terminal-dark.svg docs/assets/
+git status        # esperado: README.md modificado e os 2 terminal-*.svg novos, mais nada
+git add README.md docs/assets/terminal-*.svg
+git commit -m "docs: README por perfil, instalação no topo e primeiros 10 minutos"
+git push -u origin docs/readme-por-perfil
 ```
 
-## 2. Descompactar por cima
+Por que só esses três arquivos: o banner, o fluxo, a colmeia e o divisor que já estão na `main` são iguais aos do zip. O banner foi regerado e muda um detalhe no arquivo sem mudar nada na imagem, então copiá-lo só sujaria a PR. Com título `docs:`, o release-please não gera versão nova.
 
-```bash
-unzip -o ~/Downloads/bia-credit-hive-plugin.zip -d .
-```
+Atualizei a passagem no projeto e a cópia dentro da fonte:
+- **Resumo do topo:** PR #7 com merge na `main` e o README numa PR `docs:` própria.
+- **Linha do pacote das Ondas 0-2:** agora diz "merge na main" no lugar de "PR aberta".
+- **Ordem de execução:** PR do README → conferir a rodada 2 na `main` → F10.
 
-Se o Git Bash disser `unzip: command not found`, use o PowerShell pelo próprio Git Bash:
+Deixei registrado como "a confirmar" se as 6 correções da rodada 2 entraram no merge. Para conferir: `git log --oneline main -- scripts/core/verificar.mjs` precisa mostrar o commit da rodada 2. Uma das correções foi o `"pasta": "."` no `verificar`. Se não entraram, elas vão numa PR `fix:` separada.
 
-```bash
-powershell.exe -NoProfile -Command "Expand-Archive -LiteralPath '$(cygpath -w ~/Downloads/bia-credit-hive-plugin.zip)' -DestinationPath . -Force"
-```
-
-## 3. Manter o `plugin.json` do repositório e ajustar só a descrição
-
-```bash
-git checkout -- plugin.json
-node ~/Downloads/atualizar-plugin-json.mjs
-git diff plugin.json                    # muda a "description" (e a formatação, se o arquivo estava numa linha só); a "version" fica igual
-```
-
-## 4. Conferir antes do commit
-
-```bash
-node testes/smoke.mjs                                        # esperado: 80/80 passos ok
-grep -rniE "hwk|henriworks|henrimap" . --exclude-dir=.git     # esperado: nada
-git status --short | cut -c1-2 | sort | uniq -c              # esperado: cerca de 59 " M", 6 "??", nenhum " D"
-git status --short | grep '^??'                              # esperado: skills/contexto, skills/doctor, skills/tour,
-                                                             # scripts/core/contexto.mjs, eval-revisor.mjs, tour.mjs
-```
-
-Se aparecer `D` (arquivo apagado) ou um arquivo modificado que você não esperava (por exemplo `CHANGELOG.md` ou algo
-em `.github/`), pare: alguém mexeu na main depois de 27/11 e o pacote passou por cima. Volte esse arquivo com
-`git checkout -- <arquivo>` e me traga a diferença.
-
-## 5. Commit e push
-
-```bash
-git add -A
-git commit -m "feat: literal errors, doctor, next-step block, tour, project profile and reviewer evals"
-git push -u origin feat/ondas-1-e-2
-```
-
-Abra a PR para a `main` com o título igual ao do commit (o release-please lê o título no merge squash; `feat:` sobe
-a versão minor) e o texto de `TEXTO-DA-PR.md`.
-
-## 6. Depois do merge
-
-- Aprove o PR de release do release-please e publique (F10).
-- No repositório de teste: `/bia-credit-hive:init` (no app, `/init`), depois `/bia-credit-hive:doctor` no chat e
-  `node .bchive/bin/bchive.mjs doctor` no Git Bash. A lista do que validar em uso real está na passagem, item F10.
+O documento duplicado no projeto continua lá. Apague no claude.ai o `bia-credit-hive-passagem.md` das 11:23.
