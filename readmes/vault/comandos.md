@@ -54,3 +54,5 @@ Use `vault: C:\Users\i459249\Documents\Projetos\AI_plugins\reabilitai-vault-publ
 A skill pede o clone na branch padrão. Aqui continuar na sua branch é intencional, porque ela tem o trabalho que ainda não foi mergeado. Só confirme que a PR dessa branch está aberta ou será aberta.
 
 Se `.vscode` sumir e ainda assim aparecer ERRO, cole a saída nova. Com 0 erros, o `publicar` grava as notas, os índices e o log no clone e imprime os comandos de commit.
+
+node .bchive/bin/uso.mjs painel --de 2026-11-26 --ate 2026-12-04 --saida ~/Downloads/painel-uso.html
