@@ -8,3 +8,9 @@ git add scripts/core testes/smoke.mjs
 git commit -m "fix: escape imported usage panel data and correct telemetry counts"
 git push
 ```
+
+```bash
+unzip -q -j -o ~/Downloads/bia-credit-hive-fonte-completa.zip ferramentas/atualizar-plugin-json.mjs -d ~/Downloads
+ls ~/Downloads/atualizar-plugin-json.mjs
+node ~/Downloads/atualizar-plugin-json.mjs
+```
