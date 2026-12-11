@@ -3,7 +3,8 @@
 Segunda das duas PRs do prazo de seg 14/12, 12h. **Aplique só depois do merge da `seguranca-a1` na main**:
 esta entrega usa a função que a A1 criou em `lib/comum.mjs` e o `smoke.mjs` dela já traz o passo da A1.
 
-Zip: `seguranca-a2.zip` (3 arquivos, nada a remover). Os comandos abaixo supõem o zip em `~/Downloads`;
+Zip: `seguranca-a2.zip` (3 arquivos, nada a remover). Refeito em 11/12, 17h27, com a revisão da A1 dentro do `smoke.mjs`:
+descarte o zip anterior. Os comandos abaixo supõem o zip em `~/Downloads`;
 se estiver em outro lugar, troque o caminho em `ZIP=`.
 
 ## 1. Aplicar (Git Bash, na raiz do clone do plugin)
