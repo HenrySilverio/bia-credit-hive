@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Painel de uso do Copilot · proposta</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f4;--surface-1:#ffffff;--border:#e3e3df;--grid:#ececea;
+  --text-primary:#191919;--text-secondary:#666666;
+  --series-1:#257de0;--series-2:#f47230;--series-3:#00b894;
+  --hive:#6a4ce2;--warn-bg:#fff4d6;--warn-ink:#6b4a00;
+  --ord-1:#84b9f3;--ord-2:#519ced;--ord-3:#2370cd;--ord-4:#0f4a96;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#121212;--surface-1:#191919;--border:#2e2e2e;--grid:#262626;
+    --text-primary:#efefef;--text-secondary:#9c9c9c;
+    --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;
+    --hive:#9887ef;--warn-bg:#3a2f12;--warn-ink:#f2d58a;
+    --ord-1:#1757ac;--ord-2:#2370cd;--ord-3:#338ced;--ord-4:#84b9f3;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text-primary)}
+header{padding:24px 28px 8px;max-width:1280px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:15px;margin:0 0 2px}
+.sub{color:var(--text-secondary);margin:0}
+main{max-width:1280px;margin:0 auto;padding:8px 28px 40px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:12px 0}
+.bar label{display:flex;flex-direction:column;font-size:12px;color:var(--text-secondary);gap:4px}
+.bar input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-primary)}
+.btn{font:inherit;padding:6px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-primary);cursor:pointer}
+.btn:hover{border-color:var(--series-1)}
+.fonte{margin-left:auto;font-size:12px;color:var(--text-secondary);text-align:right}
+.aviso{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:8px 12px;font-size:13px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:14px 16px;grid-column:span 6;min-width:0}
+.card.w12{grid-column:span 12}.card.w4{grid-column:span 4}.card.w8{grid-column:span 8}
+@media (max-width:900px){.card,.card.w4,.card.w8{grid-column:span 12}}
+.card .q{color:var(--text-secondary);font-size:12px;margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:14px}
+.kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--text-secondary)}
+.kpi .v{font-size:26px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi .n{font-size:11px;color:var(--text-secondary)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--text-secondary);font-size:11px}
+svg .lbl{fill:var(--text-primary)}
+.hbar{display:grid;grid-template-columns:minmax(90px,38%) 1fr 64px;gap:6px 10px;align-items:center;font-size:13px}
+.hbar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar .tr{height:12px;position:relative}
+.hbar .fl{height:12px;border-radius:0 4px 4px 0;background:var(--series-1);min-width:2px}
+.hbar .fl.hive{background:var(--hive)}
+.hbar .vl{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:10px;font-weight:600;padding:0 5px;border-radius:4px;margin-left:6px;background:var(--hive);color:#fff;vertical-align:1px}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--text-secondary);margin:0 0 8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+details{margin-top:10px;font-size:12px}
+summary{cursor:pointer;color:var(--text-secondary)}
+table{border-collapse:collapse;width:100%;margin-top:6px;font-size:12px}
+th,td{padding:4px 6px;border-bottom:1px solid var(--grid);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.vazio{color:var(--text-secondary);font-size:13px;padding:10px 0}
+#tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;z-index:9;white-space:nowrap}
+.hit{fill:transparent}
+.sec{font-size:12px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--text-secondary);margin:22px 0 8px}
+footer{max-width:1280px;margin:0 auto;padding:0 28px 30px;font-size:12px;color:var(--text-secondary)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Uso do GitHub Copilot · proposta de painel</h1>
+  <p class="sub">Feito só com os campos do relatório de uso por usuário do GitHub. Complementa o painel de FinOps: aqui não entram créditos nem valores.</p>
+</header>
+<main>
+  <div class="bar">
+    <label>De <input type="date" id="de"></label>
+    <label>Até <input type="date" id="ate"></label>
+    <button class="btn" id="todo">Período todo</button>
+    <label>Carregar o relatório do GitHub (.json ou .ndjson, um ou vários)
+      <input type="file" id="arq" accept=".json,.ndjson,.jsonl,.txt" multiple></label>
+    <button class="btn" id="ficticio">Voltar aos dados fictícios</button>
+    <div class="fonte" id="fonte"></div>
+  </div>
+  <p class="aviso" id="aviso"></p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="sec">Adoção</div>
+  <div class="grid">
+    <div class="card w8"><h2>Usuários ativos por dia</h2><p class="q">Quantas pessoas usaram o Copilot em cada dia?</p><div id="g-dau"></div></div>
+    <div class="card w4"><h2>Fase de adoção</h2><p class="q">Em que fase estão as pessoas no último dia do período? (classificação do GitHub, janela de 28 dias)</p><div id="g-fase"></div></div>
+    <div class="card"><h2>Onde usam</h2><p class="q">Das pessoas ativas no período, quantas usaram cada superfície ao menos um dia?</p><div id="g-sup"></div></div>
+    <div class="card"><h2>Cliente</h2><p class="q">Em qual cliente as sessões acontecem?</p><div id="g-cli"></div></div>
+  </div>
+
+  <div class="sec">Engajamento e código</div>
+  <div class="grid">
+    <div class="card"><h2>Interações por recurso</h2><p class="q">Que recursos recebem os pedidos das pessoas?</p><div id="g-feat"></div></div>
+    <div class="card"><h2>Sugestões e aceites por linguagem</h2><p class="q">Em que linguagens o Copilot gera código e quanto é aceito? (top 8)</p><div id="g-lang"></div></div>
+    <div class="card"><h2>Modelos</h2><p class="q">Quais modelos atendem as interações? (contagem, sem custo)</p><div id="g-mod"></div></div>
+    <div class="card"><h2>Linhas de código</h2><p class="q">Quanto do que foi sugerido entrou no código? (indicador de uso, não de produtividade)</p><div id="g-loc"></div></div>
+  </div>
+
+  <div class="sec">Customizações · onde o Hive aparece nos dados do GitHub</div>
+  <div class="grid">
+    <div class="card w4"><h2>Plugins</h2><p class="q">Eventos por plugin</p><div id="g-plugin"></div></div>
+    <div class="card w4"><h2>Agentes customizados</h2><p class="q">Eventos por agente</p><div id="g-agent"></div></div>
+    <div class="card w4"><h2>Skills</h2><p class="q">Eventos por skill</p><div id="g-skill"></div></div>
+    <div class="card"><h2>Comandos de barra</h2><p class="q">Eventos por comando</p><div id="g-slash"></div></div>
+    <div class="card"><h2>Servidores MCP</h2><p class="q">Eventos por servidor</p><div id="g-mcp"></div></div>
+  </div>
+
+  <div class="sec">Saúde dos dados</div>
+  <div class="grid">
+    <div class="card"><h2>Telemetria do cliente</h2><p class="q">Em quantos dias de uso a telemetria do cliente chegou? Sem ela, linguagem, linhas e customizações ficam abaixo do real.</p><div id="g-tel"></div></div>
+    <div class="card"><h2>Requisitos não atendidos</h2><p class="q">Quais IDEs ou extensões estão abaixo da versão que o GitHub exige para medir? (pessoas distintas)</p><div id="g-req"></div></div>
+  </div>
+</main>
+<footer>
+  O arquivo é lido só neste navegador: nada sai da máquina. O login e o id das pessoas são descartados na leitura (o id vira um número interno só para contar pessoas distintas). <code>ai_credits_used</code> é ignorado de propósito. Cores do Hive (roxo) marcam nomes que começam com <code>bia-credit-hive</code>, <code>bchive</code> ou <code>bch-</code>.
+</footer>
+<div id="tip"></div>
+<script>
+"use strict";
+(function(){
+/* ---------- util ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0;};
+const fmt=n=>Math.round(n).toLocaleString("pt-BR");
+const pct=(a,b)=>b>0?(100*a/b).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%":"–";
+const isDay=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s);
+const arr=v=>Array.isArray(v)?v:[];
+const HIVE=/^(bia-credit-hive|bchive|bch-|\/bch-|\/bia-credit-hive)/i;
+const tip=$("#tip");
+document.addEventListener("mousemove",e=>{
+  const t=e.target.closest&&e.target.closest("[data-tip]");
+  if(!t){tip.style.display="none";return;}
+  tip.innerHTML=t.getAttribute("data-tip");tip.style.display="block";
+  const w=tip.offsetWidth;let x=e.clientX+14;if(x+w>innerWidth-8)x=e.clientX-w-14;
+  tip.style.left=x+"px";tip.style.top=(e.clientY+14)+"px";
+});
+
+/* ---------- dados fictícios (determinísticos) ---------- */
+function ficticio(){
+  let s=20261211;const r=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};
+  const out=[];const fim=new Date(Date.UTC(2026,11,10));const DIAS=28,USERS=64;
+  const langs=["java","typescript","kotlin","python","sql","yaml","markdown","html"];
+  const models=["gpt-6-luna","claude-sonnet-5-5","gpt-5-mini","gemini-3-pro"];
+  const feats=["code_completion","chat_panel_ask_mode","chat_panel_agent_mode","agent_edit","copilot_app","chat_inline"];
+  const clients=["vscode","copilot_cli","copilot_app","jetbrains"];
+  const hiveSkills=["bch-init","bch-discovery","bch-plan","bch-implement","bch-fechar","bch-estado"];
+  const perfil=[];for(let u=0;u<USERS;u++)perfil.push({a:0.25+r()*0.7,ag:r(),hive:r()<0.35,cli:r()<0.3,app:r()<0.25,tel:r()<0.88,old:r()<0.12});
+  for(let d=DIAS-1;d>=0;d--){
+    const dt=new Date(fim.getTime()-d*864e5);const dia=dt.toISOString().slice(0,10);const wd=dt.getUTCDay();
+    const ramp=0.75+0.25*(DIAS-d)/DIAS;
+    for(let u=0;u<USERS;u++){
+      const p=perfil[u];const prob=(wd===0||wd===6?0.06:p.a)*ramp;if(r()>prob)continue;
+      const inter=Math.round(2+r()*30*p.a);const gen=Math.round(10+r()*80);const acc=Math.round(gen*(0.2+r()*0.35));
+      const lsa=Math.round(gen*3.2),la=Math.round(acc*2.8+(p.ag>0.4?r()*60:0)),ld=Math.round(p.ag>0.4?r()*25:0);
+      const useAgent=p.ag>0.4,tel=p.tel;
+      const fl=feats.filter((f,i)=>i===0||r()<0.55).map(f=>({feature:f,user_initiated_interaction_count:f==="code_completion"?0:Math.round(inter*r()),code_generation_activity_count:Math.round(gen*r()),code_acceptance_activity_count:Math.round(acc*r()),loc_added_sum:Math.round(la*r()),loc_deleted_sum:Math.round(ld*r()),loc_suggested_to_add_sum:Math.round(lsa*r()),loc_suggested_to_delete_sum:0}));
+      const L=langs.slice(0,3+Math.floor(r()*5)).filter(()=>r()<0.7);
+      const tl=tel?L.map(l=>({language:l,feature:"code_completion",code_generation_activity_count:Math.round(gen*r()*(l==="java"?1.6:1)),code_acceptance_activity_count:Math.round(acc*r()*(l==="java"?1.6:1)),loc_added_sum:Math.round(la*r()/2),loc_deleted_sum:0,loc_suggested_to_add_sum:Math.round(lsa*r()/2),loc_suggested_to_delete_sum:0})):[];
+      const mm=models.filter((m,i)=>r()<[0.8,0.55,0.35,0.15][i]);
+      const tmf=mm.map(m=>({model:m,feature:useAgent?"chat_panel_agent_mode":"chat_panel_ask_mode",user_initiated_interaction_count:Math.round(inter*r()),code_generation_activity_count:Math.round(gen*r()/2),code_acceptance_activity_count:Math.round(acc*r()/2),loc_added_sum:0,loc_deleted_sum:0,loc_suggested_to_add_sum:0,loc_suggested_to_delete_sum:0}));
+      const cl=clients.filter((c,i)=>i===0||(i===1&&p.cli)||(i===2&&p.app)||(i===3&&r()<0.1)).map(c=>({client:c,session_count:1+Math.floor(r()*4),request_count:Math.round(inter*2*r())+1,token_usage:{prompt_tokens_sum:0,output_tokens_sum:0,avg_tokens_per_request:0}}));
+      const nh=p.hive&&tel&&r()<0.8;
+      const sk=nh?hiveSkills.filter(()=>r()<0.45).map(n=>({name:n,use_count:1+Math.floor(r()*4)})):[];
+      if(tel&&r()<0.3)sk.push({name:"other",use_count:1+Math.floor(r()*3)});
+      const ag=nh?["bchive","bchive-discovery","bchive-plan","bchive-implement"].filter(()=>r()<0.5).map(n=>({name:n,use_count:1+Math.floor(r()*6)})):(tel&&r()<0.2?[{name:"custom",use_count:2}]:[]);
+      const pl=nh?[{name:"bia-credit-hive",use_count:2+Math.floor(r()*10)}]:[];
+      if(tel&&r()<0.18)pl.push({name:"other",use_count:1+Math.floor(r()*3)});
+      const sl=nh?sk.filter(x=>x.name!=="other").map(x=>({name:"/"+x.name,use_count:x.use_count})):[];
+      if(tel&&r()<0.4)sl.push({name:"/fix",use_count:1+Math.floor(r()*3)});
+      const mcp=tel&&r()<0.4?[{name:r()<0.6?"jira":"github",use_count:1+Math.floor(r()*8)}]:[];
+      const ph=p.app||(p.cli&&useAgent)?3:(p.cli?2:(useAgent||p.a>0.4?1:0));
+      out.push({day:dia,report_start_day:dia,report_end_day:dia,enterprise_id:"0",user_id:100000+u,user_login:"pessoa-"+u,
+        ai_adoption_phase:{phase:ph?("Phase "+ph):"No Cohort",phase_number:ph,version:"v1"},ai_credits_used:0,
+        client_telemetry_present:tel,usage_metrics_requirements:p.old?{met:[],unmet:[r()<0.5?"vscode":"copilot-chat"],unknown:[]}:{met:["vscode"],unmet:[],unknown:[]},
+        user_initiated_interaction_count:inter,code_generation_activity_count:gen,code_acceptance_activity_count:acc,
+        loc_added_sum:la,loc_deleted_sum:ld,loc_suggested_to_add_sum:lsa,loc_suggested_to_delete_sum:0,
+        used_agent:useAgent,used_chat:inter>4,used_cli:p.cli&&r()<0.6,used_copilot_app:p.app&&r()<0.6,used_copilot_coding_agent:r()<0.004,used_copilot_cloud_agent:false,used_local_byok:null,
+        distinct_custom_agent_use_count:ag.length,distinct_skill_use_count:sk.length,distinct_plugin_use_count:pl.length,distinct_mcp_use_count:mcp.length,distinct_slash_cmd_use_count:sl.length,
+        totals_by_ide:[{ide:"vscode",user_initiated_interaction_count:inter}],totals_by_feature:fl,totals_by_language_feature:tl,totals_by_language_model:[],totals_by_model_feature:tmf,totals_by_client:cl,
+        totals_by_custom_agent:ag,totals_by_skill:sk,totals_by_plugin:pl,totals_by_slash_cmd:sl,totals_by_mcp:mcp});
+    }
+  }
+  return out;
+}
+
+/* ---------- leitura e normalização (descarta login e créditos) ---------- */
+let idMap=new Map();
+function pid(v){const k=String(v);if(!idMap.has(k))idMap.set(k,idMap.size+1);return idMap.get(k);}
+function entryName(e){
+  if(!e||typeof e!=="object")return null;
+  for(const k of ["name","custom_agent","agent_name","skill","skill_name","mcp","mcp_server","mcp_server_name","plugin","plugin_name","slash_cmd","slash_command","command"])
+    if(typeof e[k]==="string")return e[k];
+  for(const k in e)if(typeof e[k]==="string")return e[k];
+  return null;
+}
+function entryCount(e){
+  for(const k in e)if(/count|uses|events/i.test(k)&&Number.isFinite(Number(e[k])))return num(e[k]);
+  for(const k in e)if(typeof e[k]==="number")return num(e[k]);
+  return 0;
+}
+function limpa(rec,base){
+  const day=rec.day||base.day;if(!isDay(day))return null;
+  const uid=rec.user_id!=null?rec.user_id:base.user_id;if(uid==null)return null;
+  const g=k=>rec[k]!==undefined?rec[k]:base[k];
+  const r={day,u:pid(uid),phase:null,tel:g("client_telemetry_present"),req:g("usage_metrics_requirements")};
+  const ph=g("ai_adoption_phase");if(ph&&typeof ph==="object")r.phase=Number.isFinite(Number(ph.phase_number))?num(ph.phase_number):null;
+  for(const k of ["user_initiated_interaction_count","code_generation_activity_count","code_acceptance_activity_count","loc_added_sum","loc_deleted_sum","loc_suggested_to_add_sum","loc_suggested_to_delete_sum"])r[k]=num(g(k));
+  for(const k of ["used_agent","used_chat","used_cli","used_copilot_app","used_copilot_coding_agent","used_copilot_cloud_agent"])r[k]=g(k)===true;
+  for(const k of ["totals_by_feature","totals_by_language_feature","totals_by_language_model","totals_by_model_feature","totals_by_client","totals_by_ide","totals_by_custom_agent","totals_by_skill","totals_by_plugin","totals_by_slash_cmd","totals_by_mcp"])r[k]=arr(g(k));
+  return r;
+}
+function parse(txt){
+  let objs=[];const t=txt.trim();
+  if(!t)return objs;
+  if(t[0]==="["){try{objs=JSON.parse(t);}catch(e){}}
+  else{try{const o=JSON.parse(t);objs=Array.isArray(o)?o:(Array.isArray(o.user_reports)?o.user_reports:[o]);}catch(e){
+    for(const ln of t.split(/\r?\n/)){const l=ln.trim();if(!l)continue;try{objs.push(JSON.parse(l));}catch(_){}}
+  }}
+  const out=[];
+  for(const o of arr(objs)){
+    if(!o||typeof o!=="object")continue;
+    if(Array.isArray(o.day_totals)){for(const d of o.day_totals){const x=limpa(d||{},o);if(x)out.push(x);}}
+    else{const x=limpa(o,{});if(x)out.push(x);}
+  }
+  return out;
+}
+
+/* ---------- estado ---------- */
+let DATA=[],origem="";
+function carrega(rows,nome){
+  DATA=rows;origem=nome;
+  const dias=[...new Set(rows.map(r=>r.day))].sort();
+  $("#de").value=dias[0]||"";$("#ate").value=dias[dias.length-1]||"";
+  $("#de").min=$("#ate").min=dias[0]||"";$("#de").max=$("#ate").max=dias[dias.length-1]||"";
+  render();
+}
+$("#todo").onclick=()=>{$("#de").value=$("#de").min;$("#ate").value=$("#ate").max;render();};
+$("#de").onchange=$("#ate").onchange=render;
+$("#ficticio").onclick=()=>{idMap=new Map();carrega(parse(JSON.stringify(ficticio())),"ficticio");};
+$("#arq").onchange=async e=>{
+  const fs=[...e.target.files];if(!fs.length)return;idMap=new Map();let all=[];
+  for(const f of fs)all=all.concat(parse(await f.text()));
+  /* mesmo usuário e dia em dois arquivos: fica a primeira linha */
+  const seen=new Set();all=all.filter(r=>{const k=r.u+"|"+r.day;if(seen.has(k))return false;seen.add(k);return true;});
+  if(!all.length){$("#aviso").textContent="Nenhuma linha com day e user_id foi encontrada no arquivo. Confira se é o relatório de uso por usuário (1 ou 28 dias).";return;}
+  carrega(all,fs.length+" arquivo(s)");
+};
+
+/* ---------- componentes ---------- */
+function hbars(el,items,opt){
+  opt=opt||{};
+  if(!items.length){el.innerHTML='<div class="vazio">'+esc(opt.vazio||"Sem dados no período.")+'</div>';return;}
+  const max=Math.max(...items.map(i=>i.v),1);
+  let h='<div class="hbar">';
+  for(const i of items){
+    const w=100*i.v/max;const hv=opt.hive&&HIVE.test(i.k);
+    const val=opt.pctOf?pct(i.v,opt.pctOf):fmt(i.v);
+    h+='<div class="nm" title="'+esc(i.k)+'">'+esc(i.k)+(hv?'<span class="tag">Hive</span>':'')+'</div>'+
+       '<div class="tr"><div class="fl'+(hv?' hive':'')+'" style="width:'+w.toFixed(2)+'%" data-tip="'+esc(esc(i.k))+': <b>'+esc(val)+'</b>'+(opt.pctOf?' ('+esc(fmt(i.v))+')':'')+'"></div></div>'+
+       '<div class="vl">'+esc(val)+'</div>';
+  }
+  h+='</div>'+tabela([opt.col||"Item",opt.colv||"Valor"],items.map(i=>[i.k,opt.pctOf?fmt(i.v)+" ("+pct(i.v,opt.pctOf)+")":fmt(i.v)]));
+  el.innerHTML=h;
+}
+function tabela(cab,linhas){
+  return '<details><summary>Ver tabela</summary><table><thead><tr>'+cab.map((c,i)=>'<th'+(i?' class="n"':'')+'>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+
+    linhas.map(l=>'<tr>'+l.map((c,i)=>'<td'+(i?' class="n"':'')+'>'+esc(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></details>';
+}
+function linha(el,pts){
+  if(!pts.length){el.innerHTML='<div class="vazio">Sem dados no período.</div>';return;}
+  const W=760,H=220,L=36,R=12,T=12,B=26;const max=Math.max(...pts.map(p=>p.v),1);
+  const ny=Math.ceil(max/5)*5||5;
+  const x=i=>L+(pts.length===1?(W-L-R)/2:i*(W-L-R)/(pts.length-1));const y=v=>T+(H-T-B)*(1-v/ny);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Usuários ativos por dia">';
+  for(let k=0;k<=4;k++){const v=ny*k/4;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--grid)"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v)+'</text>';}
+  const step=Math.max(1,Math.ceil(pts.length/8));
+  pts.forEach((p,i)=>{if(i%step===0||i===pts.length-1)s+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(p.k.slice(8,10)+"/"+p.k.slice(5,7))+'</text>';});
+  s+='<polyline fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" points="'+pts.map((p,i)=>x(i)+","+y(p.v)).join(" ")+'"/>';
+  pts.forEach((p,i)=>{if(p.wk)s+='<circle cx="'+x(i)+'" cy="'+y(p.v)+'" r="3" fill="var(--surface-1)" stroke="var(--text-secondary)"/>';});
+  const bw=(W-L-R)/Math.max(pts.length-1,1);
+  pts.forEach((p,i)=>{s+='<rect class="hit" x="'+(x(i)-bw/2)+'" y="'+T+'" width="'+bw+'" height="'+(H-T-B)+'" data-tip="'+esc(esc(p.k.slice(8,10)+"/"+p.k.slice(5,7)+(p.wk?" (fim de semana)":"")))+': <b>'+esc(fmt(p.v))+'</b> pessoas"/>';});
+  s+='</svg><div class="leg"><span>Círculo vazio: fim de semana</span></div>';
+  el.innerHTML=s+tabela(["Dia","Pessoas"],pts.map(p=>[p.k,fmt(p.v)]));
+}
+function grupos(el,items,labels){
+  if(!items.length){el.innerHTML='<div class="vazio">Sem dados de linguagem no período (precisa da telemetria do cliente).</div>';return;}
+  const max=Math.max(...items.map(i=>Math.max(i.a,i.b)),1);
+  let h='<div class="leg"><span><i style="background:var(--series-1)"></i>'+esc(labels[0])+'</span><span><i style="background:var(--series-2)"></i>'+esc(labels[1])+'</span></div><div class="hbar">';
+  for(const i of items){
+    h+='<div class="nm">'+esc(i.k)+'</div><div class="tr" style="height:22px">'+
+      '<div class="fl" style="width:'+(100*i.a/max).toFixed(2)+'%;height:10px" data-tip="'+esc(esc(i.k))+' · '+esc(labels[0])+': <b>'+esc(fmt(i.a))+'</b>"></div>'+
+      '<div class="fl" style="width:'+(100*i.b/max).toFixed(2)+'%;height:10px;margin-top:2px;background:var(--series-2)" data-tip="'+esc(esc(i.k))+' · '+esc(labels[1])+': <b>'+esc(fmt(i.b))+'</b>"></div></div>'+
+      '<div class="vl" title="taxa de aceite">'+esc(pct(i.b,i.a))+'</div>';
+  }
+  el.innerHTML=h+'</div><p class="q" style="margin-top:8px">Número à direita: aceites ÷ gerações.</p>'+tabela(["Linguagem",labels[0],labels[1],"Taxa"],items.map(i=>[i.k,fmt(i.a),fmt(i.b),pct(i.b,i.a)]));
+}
+function soma(rows,campo,chave,val){
+  const m=new Map();
+  for(const r of rows)for(const e of r[campo]){if(!e||typeof e!=="object")continue;const k=typeof chave==="function"?chave(e):e[chave];if(k==null||k==="")continue;m.set(String(k),(m.get(String(k))||0)+(typeof val==="function"?val(e):num(e[val])));}
+  return [...m].map(([k,v])=>({k,v})).filter(i=>i.v>0).sort((a,b)=>b.v-a.v);
+}
+function top(items,n){if(items.length<=n)return items;const t=items.slice(0,n);const o=items.slice(n).reduce((s,i)=>s+i.v,0);t.push({k:"demais ("+(items.length-n)+")",v:o});return t;}
+
+/* ---------- render ---------- */
+function render(){
+  const de=$("#de").value,ate=$("#ate").value;
+  const rows=DATA.filter(r=>(!de||r.day>=de)&&(!ate||r.day<=ate));
+  $("#fonte").textContent=origem==="ficticio"?"Fonte: dados fictícios gerados na página":"Fonte: "+origem+" · "+fmt(DATA.length)+" linhas pessoa-dia";
+  $("#aviso").textContent=origem==="ficticio"
+    ?"Dados fictícios. Carregue o relatório de uso por usuário exportado do GitHub (API users-1-day ou users-28-day) para ver os números reais."
+    :"Dados reais do arquivo carregado. Login, id e créditos não são guardados nem mostrados.";
+  const dias=[...new Set(rows.map(r=>r.day))].sort();
+  const pessoas=new Set(rows.map(r=>r.u));
+  const porDia=new Map();for(const r of rows){if(!porDia.has(r.day))porDia.set(r.day,new Set());porDia.get(r.day).add(r.u);}
+  const uteis=dias.filter(d=>{const w=new Date(d+"T12:00:00Z").getUTCDay();return w!==0&&w!==6;});
+  const mediaDia=uteis.length?uteis.reduce((s,d)=>s+porDia.get(d).size,0)/uteis.length:0;
+  const S=k=>rows.reduce((s,r)=>s+r[k],0);
+  const inter=S("user_initiated_interaction_count"),gen=S("code_generation_activity_count"),acc=S("code_acceptance_activity_count");
+  const pessoasCom=k=>new Set(rows.filter(r=>r[k]).map(r=>r.u)).size;
+  const telOk=rows.filter(r=>r.tel===true).length,telNo=rows.filter(r=>r.tel===false).length;
+  const hivePessoas=new Set(rows.filter(r=>r.totals_by_plugin.some(e=>HIVE.test(entryName(e)||""))||r.totals_by_custom_agent.some(e=>HIVE.test(entryName(e)||""))||r.totals_by_skill.some(e=>HIVE.test(entryName(e)||""))).map(r=>r.u)).size;
+  const kp=[
+    ["Pessoas ativas no período",fmt(pessoas.size),dias.length+" dias com uso"],
+    ["Média por dia útil",mediaDia.toLocaleString("pt-BR",{maximumFractionDigits:1}),"pessoas ativas"],
+    ["Usaram modo agente",pct(pessoasCom("used_agent"),pessoas.size),fmt(pessoasCom("used_agent"))+" pessoas"],
+    ["Pedidos por pessoa-dia",(rows.length?inter/rows.length:0).toLocaleString("pt-BR",{maximumFractionDigits:1}),"interações iniciadas pela pessoa"],
+    ["Taxa de aceite",pct(acc,gen),fmt(acc)+" aceites de "+fmt(gen)+" gerações"],
+    ["Pessoas com o Hive visível",fmt(hivePessoas),"plugin, agente ou skill do Hive nos dados do GitHub"],
+  ];
+  $("#kpis").innerHTML=kp.map(k=>'<div class="kpi"><div class="l">'+esc(k[0])+'</div><div class="v">'+esc(k[1])+'</div><div class="n">'+esc(k[2])+'</div></div>').join("");
+
+  linha($("#g-dau"),dias.map(d=>{const w=new Date(d+"T12:00:00Z").getUTCDay();return {k:d,v:porDia.get(d).size,wk:w===0||w===6};}));
+
+  /* fase: último registro de cada pessoa no período */
+  const ult=new Map();for(const r of rows){const p=ult.get(r.u);if(!p||r.day>p.day)ult.set(r.u,r);}
+  const fases=[["0 · sem coorte",0],["1 · código",1],["2 · um agente",2],["3 · multiagente",3]];
+  const fc=fases.map(([n,i])=>({k:n,v:[...ult.values()].filter(r=>r.phase===i).length}));
+  const semFase=[...ult.values()].filter(r=>r.phase==null).length;
+  const elF=$("#g-fase");
+  if(!ult.size){elF.innerHTML='<div class="vazio">Sem dados no período.</div>';}
+  else{
+    const tot=ult.size;let h='<div class="hbar">';
+    fc.forEach((f,i)=>{h+='<div class="nm">'+esc(f.k)+'</div><div class="tr"><div class="fl" style="background:var(--ord-'+(i+1)+');width:'+(100*f.v/Math.max(...fc.map(x=>x.v),1)).toFixed(2)+'%" data-tip="'+esc(esc(f.k))+': <b>'+esc(fmt(f.v))+'</b> ('+esc(pct(f.v,tot))+')"></div></div><div class="vl">'+esc(pct(f.v,tot))+'</div>';});
+    h+='</div>'+(semFase?'<p class="q" style="margin-top:8px">'+fmt(semFase)+' pessoa(s) sem o campo de fase.</p>':'');
+    elF.innerHTML=h+tabela(["Fase","Pessoas"],fc.map(f=>[f.k,fmt(f.v)+" ("+pct(f.v,tot)+")"]));
+  }
+
+  hbars($("#g-sup"),[["Chat","used_chat"],["Modo agente","used_agent"],["Copilot CLI","used_cli"],["GitHub Copilot app","used_copilot_app"],["Coding agent (nuvem)","used_copilot_coding_agent"]].map(([n,k])=>({k:n,v:pessoasCom(k)})),{pctOf:pessoas.size,col:"Superfície",colv:"Pessoas"});
+  hbars($("#g-cli"),soma(rows,"totals_by_client","client","session_count"),{col:"Cliente",colv:"Sessões"});
+  hbars($("#g-feat"),top(soma(rows,"totals_by_feature","feature","user_initiated_interaction_count"),8),{col:"Recurso",colv:"Interações"});
+  const lg=new Map();for(const r of rows)for(const e of r.totals_by_language_feature){if(!e||!e.language)continue;const o=lg.get(e.language)||{k:String(e.language),a:0,b:0};o.a+=num(e.code_generation_activity_count);o.b+=num(e.code_acceptance_activity_count);lg.set(e.language,o);}
+  grupos($("#g-lang"),[...lg.values()].filter(i=>i.a>0).sort((a,b)=>b.a-a.a).slice(0,8),["Gerações","Aceites"]);
+  let mod=soma(rows,"totals_by_model_feature","model","user_initiated_interaction_count");
+  if(!mod.length)mod=soma(rows,"totals_by_language_model","model","code_generation_activity_count");
+  hbars($("#g-mod"),top(mod,6),{col:"Modelo",colv:"Interações"});
+  hbars($("#g-loc"),[{k:"Linhas sugeridas para adicionar",v:S("loc_suggested_to_add_sum")},{k:"Linhas adicionadas",v:S("loc_added_sum")},{k:"Linhas removidas",v:S("loc_deleted_sum")}],{col:"Medida",colv:"Linhas"});
+
+  const cust=(id,campo,nm)=>hbars($(id),top(soma(rows,campo,entryName,entryCount),10),{hive:true,col:nm,colv:"Eventos",vazio:"Sem nomes no período. Só aparecem para clientes com suporte (CLI 1.0.97+, app, SDK) e dias depois de 22/10/2026."});
+  cust("#g-plugin","totals_by_plugin","Plugin");cust("#g-agent","totals_by_custom_agent","Agente");cust("#g-skill","totals_by_skill","Skill");
+  cust("#g-slash","totals_by_slash_cmd","Comando");cust("#g-mcp","totals_by_mcp","Servidor MCP");
+
+  const telSem=rows.length-telOk-telNo;
+  hbars($("#g-tel"),[{k:"Com telemetria",v:telOk},{k:"Sem telemetria",v:telNo},{k:"Não informado",v:telSem}].filter(i=>i.v>0),{pctOf:rows.length,col:"Pessoa-dia",colv:"Linhas"});
+  const un=new Map();for(const r of rows){const q=r.req;if(q&&Array.isArray(q.unmet))for(const x of q.unmet){if(typeof x!=="string")continue;if(!un.has(x))un.set(x,new Set());un.get(x).add(r.u);}}
+  hbars($("#g-req"),[...un].map(([k,s])=>({k,v:s.size})).sort((a,b)=>b.v-a.v),{col:"IDE ou extensão",colv:"Pessoas",vazio:"Nenhum requisito não atendido no período."});
+}
+
+idMap=new Map();carrega(parse(JSON.stringify(ficticio())),"ficticio");
+})();
+</script>
+</body>
+</html>

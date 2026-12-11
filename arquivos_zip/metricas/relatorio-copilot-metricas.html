@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Métricas do Copilot · o que dá para montar já</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--mut:#666;--line:#e3e3df;--ok:#e6f4ea;--okI:#14532d;--wa:#fff4d6;--waI:#6b4a00;--no:#fde8e8;--noI:#7f1d1d;--acc:#257de0}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--ink:#efefef;--mut:#9c9c9c;--line:#2e2e2e;--ok:#14301d;--okI:#a7e3b8;--wa:#3a2f12;--waI:#f2d58a;--no:#3a1717;--noI:#f5b5b5;--acc:#338ced}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 24px 48px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.sub{color:var(--mut);margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mut);font-weight:600}
+code{font-size:12.5px;background:color-mix(in srgb,var(--line) 60%,transparent);padding:1px 4px;border-radius:4px;word-break:break-word}
+.s{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.ok{background:var(--ok);color:var(--okI)}.wa{background:var(--wa);color:var(--waI)}.no{background:var(--no);color:var(--noI)}
+.box{border-left:3px solid var(--acc);padding:4px 14px;margin:12px 0;color:var(--ink)}
+ol li,ul li{margin:4px 0}
+small{color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>Métricas do GitHub Copilot: o que dá para montar já</h1>
+<p class="sub">Relatório para revisão colaborativa · 11/12/2026 · base: lista de campos do relatório de uso por usuário (o <code>telemetria.md</code> enviado pelo Lucas)</p>
+
+<h2>Resumo</h2>
+<ul>
+<li><b>Dá para montar um painel útil hoje</b>, só com os campos que já vêm do GitHub: adoção, superfícies, engajamento, linguagens, modelos, linhas de código, customizações e saúde dos dados. São <b>14 visões</b>; 9 saem prontas e 5 têm ressalva.</li>
+<li><b>O quick win é a seção de customizações.</b> Os campos <code>totals_by_plugin</code>, <code>totals_by_custom_agent</code>, <code>totals_by_skill</code> e <code>totals_by_slash_cmd</code> mostram o b.IA Credit Hive sendo usado, pelo próprio GitHub, sem depender da telemetria do Hive. É a primeira medida de adoção do Hive que não passa pela máquina do dev.</li>
+<li><b>O que veio é a lista de campos, sem valores.</b> Por isso o painel abre com dados fictícios e lê o arquivo real no navegador. Duas coisas só se confirmam com uma linha real: o nome das chaves dentro dos arrays de customização (a documentação não mostra) e se os nomes do Hive já aparecem (só a partir de 22/10/2026 e só em clientes novos).</li>
+<li><b>Ficam de fora de propósito:</b> créditos (<code>ai_credits_used</code>, já estão no painel de FinOps), ranking por pessoa e qualquer conta de produtividade ou ROI com linhas de código.</li>
+</ul>
+
+<h2>Visões possíveis com os campos que existem</h2>
+<table>
+<thead><tr><th>Visão</th><th>Pergunta que responde</th><th>Campos</th><th>Situação</th></tr></thead>
+<tbody>
+<tr><td>Pessoas ativas por dia e no período</td><td>Quantos usam, e a curva sobe?</td><td><code>day</code>, <code>user_id</code> (só contagem)</td><td><span class="s ok">Pronta</span></td></tr>
+<tr><td>Fase de adoção</td><td>Quantos já passaram do autocomplete para agentes?</td><td><code>ai_adoption_phase</code> (fase 0 a 3, versão v1)</td><td><span class="s ok">Pronta</span></td></tr>
+<tr><td>Superfícies usadas</td><td>Chat, modo agente, CLI, app, coding agent</td><td><code>used_chat</code>, <code>used_agent</code>, <code>used_cli</code>, <code>used_copilot_app</code>, <code>used_copilot_coding_agent</code></td><td><span class="s ok">Pronta</span></td></tr>
+<tr><td>Cliente e IDE</td><td>Onde as sessões acontecem</td><td><code>totals_by_client</code> (sessões), <code>totals_by_ide</code></td><td><span class="s ok">Pronta</span></td></tr>
+<tr><td>Interações por recurso</td><td>Que recursos recebem os pedidos</td><td><code>totals_by_feature</code></td><td><span class="s ok">Pronta</span></td></tr>
+<tr><td>Engajamento</td><td>Pedidos por pessoa-dia</td><td><code>user_initiated_interaction_count</code></td><td><span class="s ok">Pronta</span></td></tr>
+<tr><td>Taxa de aceite</td><td>Quanto do que é gerado é aceito</td><td><code>code_generation_activity_count</code>, <code>code_acceptance_activity_count</code></td><td><span class="s ok">Pronta</span></td></tr>
+<tr><td>Modelos</td><td>Quais modelos atendem (contagem)</td><td><code>totals_by_model_feature</code>, <code>totals_by_language_model</code></td><td><span class="s ok">Pronta</span></td></tr>
+<tr><td>Requisitos de versão</td><td>Quem está com IDE ou extensão antiga demais para medir</td><td><code>usage_metrics_requirements.unmet</code></td><td><span class="s ok">Pronta</span></td></tr>
+<tr><td>Linguagens</td><td>Gerações e aceites por linguagem</td><td><code>totals_by_language_feature</code></td><td><span class="s wa">Ressalva</span> depende da telemetria do cliente</td></tr>
+<tr><td>Linhas de código</td><td>Sugeridas, adicionadas, removidas</td><td><code>loc_*_sum</code></td><td><span class="s wa">Ressalva</span> sugeridas não contam edição de agente; removidas vêm só de agente</td></tr>
+<tr><td>Customizações (Hive)</td><td>Plugins, agentes, skills, comandos e MCP usados</td><td><code>totals_by_plugin</code>, <code>_custom_agent</code>, <code>_skill</code>, <code>_slash_cmd</code>, <code>_mcp</code>, <code>distinct_*_use_count</code></td><td><span class="s wa">Ressalva</span> top 25 + <code>other</code>; nomes só desde 22/10 e em CLI 1.0.97+, app e clientes do SDK</td></tr>
+<tr><td>Saúde da telemetria</td><td>Em quantos dias os números de cliente estão completos</td><td><code>client_telemetry_present</code></td><td><span class="s wa">Ressalva</span> diz que falta, não por quê</td></tr>
+<tr><td>BYOK local</td><td>Quem usa chave própria de modelo</td><td><code>used_local_byok</code></td><td><span class="s wa">Ressalva</span> pode vir nulo (sinal indisponível)</td></tr>
+<tr><td>Créditos de IA</td><td>Consumo em créditos</td><td><code>ai_credits_used</code></td><td><span class="s no">Fora</span> já é do FinOps</td></tr>
+<tr><td>Ranking por pessoa</td><td>Quem usa mais ou menos</td><td><code>user_login</code></td><td><span class="s no">Fora</span> vira vigilância; painel só agrega</td></tr>
+<tr><td>Pull requests e code review</td><td>PRs criadas, merge, revisão</td><td>não estão na lista recebida</td><td><span class="s no">Sem dado</span> existem na API (<code>pull_requests</code>, <code>used_copilot_code_review_*</code>); pedir no próximo export</td></tr>
+</tbody>
+</table>
+
+<h2>Proposta de painel (o arquivo anexo)</h2>
+<p><code>painel-copilot-metricas.html</code> é um arquivo único, sem rede e sem biblioteca externa. Abre com dados fictícios marcados como tal; o botão de arquivo lê o relatório do GitHub (JSON, NDJSON, 1 ou 28 dias, um ou vários arquivos) no próprio navegador.</p>
+<ol>
+<li><b>Seis números no topo:</b> pessoas ativas, média por dia útil, % que usou modo agente, pedidos por pessoa-dia, taxa de aceite e pessoas com o Hive visível.</li>
+<li><b>Adoção:</b> curva diária, fase de adoção, superfícies e cliente.</li>
+<li><b>Engajamento e código:</b> recursos, linguagens (gerações × aceites), modelos e linhas.</li>
+<li><b>Customizações:</b> plugins, agentes, skills, comandos e MCP, com os nomes do Hive em destaque.</li>
+<li><b>Saúde dos dados:</b> telemetria presente e requisitos de versão não atendidos. Isso vem antes de qualquer conclusão: com muita linha sem telemetria, linguagem, linhas e customizações ficam abaixo do real.</li>
+</ol>
+<p>Cada gráfico tem a tabela por baixo e filtro de período. O login e o id das pessoas são descartados na leitura; o id vira um número interno só para contar pessoas distintas.</p>
+
+<h2>Como o painel conversa com o que já existe</h2>
+<table>
+<thead><tr><th>Fonte</th><th>Mede</th><th>Não mede</th></tr></thead>
+<tbody>
+<tr><td>FinOps do banco (AI Credits, Tokenomics)</td><td>Consumo, créditos, valor, modelo, dia e pessoa</td><td>Como o Copilot é usado</td></tr>
+<tr><td>Este painel (relatório do GitHub)</td><td>Adoção, superfícies, aceite, linguagens, customizações, uso do Hive visto pelo GitHub</td><td>Valor; o processo dentro de uma mudança</td></tr>
+<tr><td>Telemetria do Hive (T2)</td><td>Fluxo da mudança: discovery, plano, fatias, revisão, portões, QA, atrito</td><td>Quem não usa o Hive</td></tr>
+</tbody>
+</table>
+<div class="box">Cruzar o GitHub com o Hive dá a primeira taxa honesta de adoção do Hive: pessoas com o plugin <code>bia-credit-hive</code> ÷ pessoas ativas no Copilot. E a diferença entre as skills do Hive no GitHub e os comandos no relatório do Hive mostra quanto a telemetria local está perdendo.</div>
+
+<h2>Riscos e pontos para a revisão</h2>
+<ul>
+<li><b>Linhas de código não são produtividade.</b> O GitHub mede volume de sugestão e aceite; usar isso como meta incentiva aceitar mais, não entregar melhor. O painel mostra como indicador de uso e diz isso no título.</li>
+<li><b>Nomes de customização podem expor coisa interna.</b> O GitHub recomenda revisar os nomes antes de compartilhar fora da organização. Os do Hive são públicos para o banco; os de MCP e agentes das squads, conferir.</li>
+<li><b>Subcontagem.</b> Cliente desatualizado ou telemetria bloqueada derruba os números de cliente. A seção de saúde existe para isso; a lista de requisitos não atendidos é uma ação concreta para a TI.</li>
+<li><b>Sem recorte por squad.</b> O relatório por usuário não traz time. Para ver por squad, é preciso uma tabela pessoa → squad mantida fora do painel, ou o relatório por organização ou time do próprio GitHub. Decisão para a revisão.</li>
+<li><b>Fase de adoção é regra do GitHub</b> (versão v1, janela de 28 dias, mínimo de 2 dias por superfície). Se a regra mudar, a versão muda e o histórico não se compara direto.</li>
+</ul>
+
+<h2>Próximos passos</h2>
+<ol>
+<li>Pegar uma linha real do export (pode ser de uma pessoa só, sem login) e carregar no painel para confirmar as chaves dos arrays de customização e se o Hive aparece.</li>
+<li>Rodar com 28 dias reais e levar o painel para a revisão com o Lucas e quem cuida do FinOps.</li>
+<li>Decidir na revisão: recorte por squad, inclusão de PR e code review no export, e onde o painel fica (arquivo no Teams, como a documentação).</li>
+</ol>
+
+<h2>Fontes</h2>
+<small>
+<a href="https://docs.github.com/en/copilot/reference/copilot-usage-metrics/metrics-api-fields">Copilot usage metrics API fields</a> ·
+<a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/copilot-usage-metrics/example-schema">Example schema</a> ·
+<a href="https://github.blog/changelog/2026-05-29-copilot-usage-metrics-api-adds-cohorts-for-ai-adoption/">Coortes de adoção</a> ·
+<a href="https://github.blog/changelog/2026-10-22-custom-skills-agents-and-mcp-servers-in-usage-metrics-api">Skills, agentes e MCP na API</a>
+</small>
+</main>
+</body>
+</html>
