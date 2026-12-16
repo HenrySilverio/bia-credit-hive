@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>b.IA Credit Hive · Manual de uso</title>
+<style>
+:root{
+  --paper:#FFFFFF; --ink:#18202C; --slate:#4A5979; --muted:#5E6878; --line:#D5DAE2; --line-2:#E6E9EE; --head:#F0F2F5;
+  --signal:#E5600E; --signal-ink:#B8480A; --signal-bg:#FDEBDD; --mel:#F2A51A; --mel-ink:#8A5A06; --mel-bg:#FDF3DC;
+  --ok:#1F7A4D; --warn:#8F5200; --warn-bg:#FBEFD9; --no:#A3271F;
+  --code-bg:#12161D; --code-ink:#E6EDF3; --inline:#EEF1F5;
+  --font:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Code","Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+}
+@page{size:A4;margin:16mm 16mm 18mm}
+@page capa{margin:0}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:var(--font);color:var(--ink);font-size:13.4px;line-height:1.55;background:var(--paper)}
+code,pre{font-family:var(--mono)}
+code{background:var(--inline);border-radius:4px;padding:1px 5px;font-size:.8em;white-space:nowrap}
+td code{white-space:normal}
+strong{font-weight:650}
+
+/* capa */
+.capa{page:capa;height:297mm;background:#16191F;color:#fff;position:relative;overflow:hidden;padding:34mm 18mm 22mm}
+.capa .logo{height:34px}
+.capa svg.favo{position:absolute;right:-18mm;top:62mm;width:150mm;opacity:.95}
+.capa h1{font-size:50px;letter-spacing:-.02em;margin:66mm 0 0;position:relative}
+.capa .barra{width:66px;height:5px;background:var(--signal);margin:18px 0 22px}
+.capa .sub{font-size:19px;line-height:1.5;color:#C9D1DD;max-width:118mm;position:relative}
+.capa .meta{position:absolute;left:18mm;bottom:24mm;font-size:12.2px;color:#9AA6B8;line-height:1.75}
+.capa .meta strong{color:#fff}
+
+/* sumário */
+.sumario h1{font-size:29px;margin:0 0 8px}
+.sumario ol{list-style:none;margin:0;padding:0}
+.sumario li{display:grid;grid-template-columns:34px 1fr;padding:1px 0;font-size:13px;font-weight:600;line-height:1.45}
+.sumario li span.n{color:var(--signal)}
+.sumario li small{display:block;font-weight:400;color:var(--slate);font-size:11px;margin:0 0 5px}
+.sumario li.parte{color:var(--signal);font-weight:700;padding-top:6px}
+
+/* capítulos */
+.cap{break-before:page}
+.cap > h1{font-size:29px;letter-spacing:-.015em;margin:0 0 10px;line-height:1.2}
+.cap > h1 .n{color:var(--signal);margin-right:10px}
+.lede{font-size:15px;color:var(--slate);margin:0 0 18px}
+h2{font-size:18.5px;margin:22px 0 10px;padding-top:12px;border-top:1px solid var(--line-2);break-after:avoid}
+h3{font-size:14.5px;margin:16px 0 6px;break-after:avoid}
+p{margin:0 0 10px}
+ul.lista{margin:0 0 10px;padding-left:20px} ul.lista li{margin:3px 0}
+
+table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:12.5px}
+thead{display:table-header-group}
+th{background:var(--head);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-size:10px;font-weight:650;text-align:left;padding:8px 10px}
+td{padding:7px 10px;border-bottom:1px solid var(--line-2);vertical-align:top}
+tr{break-inside:avoid}
+td.k{font-weight:650;white-space:nowrap}
+
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:12px 14px;font-size:9.8px;line-height:1.55;white-space:pre-wrap;word-break:break-word;margin:6px 0 14px;break-inside:auto}
+pre .ok{color:#7EE2A8} pre .am{color:#F2C46D} pre .no{color:#FF8A80} pre .dim{color:#8B949E}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;vertical-align:2px}
+.portao{background:var(--mel-bg);color:var(--warn);border:1px solid #F4D59A}
+.agente{background:var(--signal-bg);color:var(--signal-ink)}
+.cap > h1 .pill{font-size:11px;vertical-align:6px}
+
+.callout{background:var(--warn-bg);border-left:4px solid var(--warn);border-radius:6px;padding:10px 14px;margin:10px 0 14px;break-inside:avoid}
+.callout b.t{display:block;color:var(--warn);text-transform:uppercase;font-size:11px;letter-spacing:.03em;margin-bottom:3px}
+.callout.novo{background:#E3F2EA;border-color:var(--ok)} .callout.novo b.t{color:var(--ok)}
+.callout p:last-child{margin:0}
+
+ol.passos{list-style:none;counter-reset:p;padding:0;margin:6px 0 14px}
+ol.passos li{counter-increment:p;position:relative;padding-left:34px;margin:0 0 10px;break-inside:avoid}
+ol.passos li::before{content:counter(p);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--signal);color:#fff;font-weight:700;font-size:11px;display:grid;place-items:center}
+
+.fluxo{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center;margin:6px 0 14px}
+.fluxo span{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:11.5px;background:#F7F8FA}
+.fluxo span.p{background:var(--mel-bg);border-color:#F4C979;color:var(--warn);font-weight:650}
+.fluxo i{font-style:normal;color:var(--muted)}
+
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;break-inside:avoid}
+.box h3{margin-top:0}
+.regras{counter-reset:r;list-style:none;padding:0}
+.regras li{counter-increment:r;border:1px solid var(--line-2);border-radius:8px;padding:10px 14px 10px 46px;margin:0 0 8px;position:relative;break-inside:avoid}
+.regras li::before{content:counter(r);position:absolute;left:14px;top:9px;font-weight:800;color:var(--signal);font-size:18px}
+.nunca li::marker{color:var(--no)}
+</style>
+</head>
+<body>
+
+<section class="capa">
+  <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHhtbG5zOnhsaW5rPSdodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rJyB3aWR0aD0nMzQ2LjY2JyBoZWlnaHQ9JzU1LjQ2Nycgdmlld0JveD0nMCAwIDM0Ni42NiA1NS40NjcnPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0nYScgeDE9JzAuODY5JyB5MT0nMC4wNicgeDI9JzAuMDcxJyB5Mj0nMC44ODInIGdyYWRpZW50VW5pdHM9J29iamVjdEJvdW5kaW5nQm94Jz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyNmMzFjNWMnLz48c3RvcCBvZmZzZXQ9JzAuNTE0JyBzdG9wLWNvbG9yPScjZGUxYzQyJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjYjkxYjczJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0nTS44MjQsMS4yMjVBNi4yLDYuMiwwLDAsMCw0LjE1Ny00LjQ3YzAtNC4xLTMuMzMzLTYuNzMtOS41NTQtNi43M0gtMTcuNTQ0VjE0LjY4NEgtNC42NTdDMi4wMDksMTQuNjg0LDUuNDksMTIuMSw1LjQ5LDcuNjU5QTYuMzc1LDYuMzc1LDAsMCwwLC44MjQsMS4yMjVabS02Ljc0LTguNjUzYzMuMzMzLDAsNS4yMjIsMS4xODMsNS4yMjIsMy41ODcsMCwyLjM2Ny0xLjg4OSwzLjU1LTUuMjIyLDMuNTVILTEyLjczVi03LjQyOFptLjk2MywxOC4zNDFILTEyLjczVjMuNDQzaDcuNzc3Qy0xLjMyNCwzLjQ0My42MzksNC41OS42MzksNy4xNzhTLTEuMzI0LDEwLjkxMy00Ljk1MywxMC45MTNabTI1LjgxMiwzLjc3Mmg0LjgxNFYtMTEuMkgyMC44NTlabTQxLjQ0LDBoNS4wMzZMNTUuNjMzLTExLjJoLTQuNzRMMzkuMjI3LDE0LjY4NEg0NC4xOWwyLjU1NS01Ljk5SDU5LjcwNlpNNDguMzc0LDQuOTIyLDUzLjIyNi02LjM5Myw1OC4xMTQsNC45MjJaJyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSg5Mi42NjUgMjYuOTE2KScgZmlsbD0nI0YyRjJGMicvPjxwYXRoIGQ9J00wLDI3LjczM0EyNy43NTQsMjcuNzU0LDAsMCwwLDI3Ljc3NSw1NS40NjdoMEEyNy43NTQsMjcuNzU0LDAsMCwwLDU1LjU0OSwyNy43MzNoMEEyNy43NTQsMjcuNzU0LDAsMCwwLDI3Ljc3NSwwaDBBMjcuNzU0LDI3Ljc1NCwwLDAsMCwwLDI3LjczM1onIGZpbGw9J3VybCgjYSknLz48cGF0aCBkPSdNOTguODM2LDk5Ljk1M2wtMi42MTEsMS41YS4yNTUuMjU1LDAsMCwwLS4xMjguMjIxVjExMmEuMDc3LjA3NywwLDAsMCwuMDc3LjA3N2gyLjg3MmEuNTQ1LjU0NSwwLDAsMCwuNTQ1LS41NDVWMTAwLjM0M0EuNDcyLjQ3MiwwLDAsMCw5OC44MzYsOTkuOTUzWk05NC43MDgsODQuOTY0YTQwLjUxOSw0MC41MTksMCwwLDAtNi42ODYuNTgxLDEyLjcsMTIuNywwLDAsMSwxMC4wMzItNC44NjUsMTIuOTgsMTIuOTgsMCwwLDEsOC4wMzQsMi44MTljLjM2NS4zLjY0Ni4zMzIuOTI4LjA1NnMuMjUyLS41NTItLjA1Ni0uOTEzYTE0LjE3MiwxNC4xNzIsMCwwLDAtMjQuMTA3LDQuMDkyLDI1LjQ3MSwyNS40NzEsMCwwLDAtNC44MzIsMi4wMTljLS4zOTMuMjIxLS41MzQuNS0uMzkzLjgyOWEuNjE1LjYxNSwwLDAsMCwuODE1LjNjMS4yMzUtLjM1OSwyLjUtLjY2NCwzLjgyLS45NGExMC43OTQsMTAuNzk0LDAsMCwwLS4yMjUsMi4xNTYsMTMuOTMsMTMuOTMsMCwwLDAsNi40NTUsMTEuOTRjLjM5My4yNDkuNzMxLjI0OS45NTUtLjA1NnMuMi0uNTgxLS4xNDEtLjg4NGExMi4xOCwxMi4xOCwwLDAsMS0zLjkzMy04Ljk4MywxMS44NTksMTEuODU5LDAsMCwxLC45ODMtNC43ODFjMS4zMjEtLjExMSwyLjc1My0uMTk0LDQuMzI2LS4xOTQsMTAuMjI2LDAsMTguODUsMy4zNzIsMTguODUsNy43OTQsMCwyLjIzOC0yLjgzNyw0LjQ3OC02LjIwOSw1Ljk3LS44MTUuMzU5LS45LjYwOC0uNzg3Ljk2Ny4xMTMuMzMyLjQ3Ny40NDMuOS4zLDUuOTA2LTEuOTI3LDEwLjM3OC01LjExMSwxMC4zNzgtOC45NDhDMTEzLjgxNiw4OSwxMDUuMzg0LDg0Ljk2NCw5NC43MDgsODQuOTY0Wm0uMjI3LDE3LjIzMy0yLjA1NCwxLjE4M2EuNjYuNjYsMCwwLDAtLjM1NC42MDl2Ny43NGEuMzUxLjM1MSwwLDAsMCwuMzUxLjM1MWgyLjA3NmEuMDc3LjA3NywwLDAsMCwuMDc3LS4wNzd2LTkuNzU4YS4wNjUuMDY1LDAsMCwwLS4xLS4wNVonIHRyYW5zZm9ybT0ndHJhbnNsYXRlKC02OC4zMTYgLTY2LjAyNiknIGZpbGw9JyNmZmYnLz48cGF0aCBkPSdNMTk3LjQ4MDUyNjE3NDQ5NjY1IDQyLjAxNjkyMzQ4OTkzMjg4NkMyMDMuMTI2MzY1MTAwNjcxMTQgNDIuMDE2OTIzNDg5OTMyODg2IDIwNy41MDQwNjE3NDQ5NjY0NCAzOC41MjUxODkyNjE3NDQ5NyAyMDguMzkwMDI0MTYxMDczODIgMzMuMDE4MzI0ODMyMjE0NzY2SDIwNC40ODEzNjY0NDI5NTMwM0MyMDMuNjY0ODkxMjc1MTY3NzggMzYuNTI3NDMwODcyNDgzMjIgMjAxLjAyNDM3NTgzODkyNjE4IDM4LjQ5MDQ0NTYzNzU4Mzg5NiAxOTcuNTE1MjY5Nzk4NjU3NzMgMzguNDkwNDQ1NjM3NTgzODk2QzE5Mi40MDc5NTcwNDY5Nzk4NyAzOC40OTA0NDU2Mzc1ODM4OTYgMTg5LjI4MTAzMDg3MjQ4MzIzIDM0LjUyOTY3MjQ4MzIyMTQ3NSAxODkuMjgxMDMwODcyNDgzMjMgMjguNjc1MzcxODEyMDgwNTM1QzE4OS4yODEwMzA4NzI0ODMyMyAyMi43ODYzMjc1MTY3Nzg1MjQgMTkyLjQwNzk1NzA0Njk3OTg3IDE4LjgyNTU1NDM2MjQxNjEwNiAxOTcuNTE1MjY5Nzk4NjU3NzMgMTguODI1NTU0MzYyNDE2MTA2QzIwMS4wNDE3NDc2NTEwMDY3MiAxOC44MjU1NTQzNjI0MTYxMDYgMjAzLjY5OTYzNDg5OTMyODg2IDIwLjgwNTk0MDkzOTU5NzMxMyAyMDQuNDYzOTk0NjMwODcyNSAyNC4zMzI0MTg3OTE5NDYzMUgyMDguMzkwMDI0MTYxMDczODJDMjA3LjQ4NjY4OTkzMjg4NTkgMTguODA4MTgyNTUwMzM1NTcgMjAzLjEyNjM2NTEwMDY3MTE0IDE1LjI5OTA3NjUxMDA2NzExMyAxOTcuNDgwNTI2MTc0NDk2NjUgMTUuMjk5MDc2NTEwMDY3MTEzQzE5MC4zMjMzMzk1OTczMTU0MiAxNS4yOTkwNzY1MTAwNjcxMTMgMTg1LjQwNzExNjc3ODUyMzUgMjAuNzAxNzEwMDY3MTE0MDkyIDE4NS40MDcxMTY3Nzg1MjM1IDI4LjY3NTM3MTgxMjA4MDUzNUMxODUuNDA3MTE2Nzc4NTIzNSAzNi41OTY5MTgxMjA4MDUzNyAxOTAuMzQwNzExNDA5Mzk1OTYgNDIuMDE2OTIzNDg5OTMyODg2IDE5Ny40ODA1MjYxNzQ0OTY2NSA0Mi4wMTY5MjM0ODk5MzI4ODZaIE0yMTkuNjA3NTkxOTQ2MzA4NyA0MS42SDIyMy40NjQxMzQyMjgxODc5VjMxLjgwMjI5Nzk4NjU3NzE4SDIyOS4xOTY4MzIyMTQ3NjUxQzIyOS4yNDg5NDc2NTEwMDY3IDMxLjgwMjI5Nzk4NjU3NzE4IDIyOS4zMTg0MzQ4OTkzMjg4NSAzMS44MDIyOTc5ODY1NzcxOCAyMjkuMzcwNTUwMzM1NTcwNDcgMzEuODAyMjk3OTg2NTc3MThMMjM0LjUyOTk3ODUyMzQ4OTkyIDQxLjZIMjM4Ljg3MjkzMTU0MzYyNDE2TDIzMy4yNzkyMDgwNTM2OTEyNiAzMS4xNTk1NDA5Mzk1OTczMTRDMjM2LjUxMDM2NTEwMDY3MTEyIDI5Ljk5NTYyOTUzMDIwMTM0IDIzOC40NzMzNzk4NjU3NzE4IDI3LjM4OTg1NzcxODEyMDgwNSAyMzguNDczMzc5ODY1NzcxOCAyMy43NzY1MjA4MDUzNjkxMjdDMjM4LjQ3MzM3OTg2NTc3MTggMTguODI1NTU0MzYyNDE2MTA2IDIzNC45OTkwMTc0NDk2NjQ0MiAxNS43MTU5OTk5OTk5OTk5OTggMjI5LjQ1NzQwOTM5NTk3MzE0IDE1LjcxNTk5OTk5OTk5OTk5OEgyMTkuNjA3NTkxOTQ2MzA4N1pNMjIzLjQ2NDEzNDIyODE4NzkgMjguNTE5MDI1NTAzMzU1NzA3VjE5LjA1MTM4NzkxOTQ2MzA4NUgyMjkuMjgzNjkxMjc1MTY3NzdDMjMyLjYxOTA3OTE5NDYzMDg3IDE5LjA1MTM4NzkxOTQ2MzA4NSAyMzQuNjY4OTUzMDIwMTM0MiAyMC44NTgwNTYzNzU4Mzg5MjcgMjM0LjY2ODk1MzAyMDEzNDIgMjMuNzc2NTIwODA1MzY5MTI3QzIzNC42Njg5NTMwMjAxMzQyIDI2LjY5NDk4NTIzNDg5OTMyOCAyMzIuNjM2NDUxMDA2NzExNCAyOC41MTkwMjU1MDMzNTU3MDcgMjI5LjMwMTA2MzA4NzI0ODMgMjguNTE5MDI1NTAzMzU1NzA3WiBNMjQ5LjgxMjU1MDMzNTU3MDQ1IDQxLjZIMjY3LjIxOTEwNjA0MDI2ODQ2VjM4LjIxMjQ5NjY0NDI5NTNIMjUzLjY2OTA5MjYxNzQ0OTY1VjMwLjA4MjQ4ODU5MDYwNDAzSDI2Ni4yMTE1NDA5Mzk1OTczVjI2LjcyOTcyODg1OTA2MDRIMjUzLjY2OTA5MjYxNzQ0OTY1VjE5LjEwMzUwMzM1NTcwNDY5NkgyNjcuMjE5MTA2MDQwMjY4NDZWMTUuNzE1OTk5OTk5OTk5OTk4SDI0OS44MTI1NTAzMzU1NzA0NVogTTI4Ni42MzYxNjkxMjc1MTY4IDQxLjZDMjk0LjU0MDM0MzYyNDE2MTEgNDEuNiAyOTkuMTYxMjQ1NjM3NTgzOSAzNi42NjY0MDUzNjkxMjc1MiAyOTkuMTYxMjQ1NjM3NTgzOSAyOC42MjMyNTYzNzU4Mzg5MjhDMjk5LjE2MTI0NTYzNzU4MzkgMjAuNjE0ODUxMDA2NzExNDA4IDI5NC41MjI5NzE4MTIwODA1IDE1LjcxNTk5OTk5OTk5OTk5OCAyODYuODk2NzQ2MzA4NzI0ODYgMTUuNzE1OTk5OTk5OTk5OTk4SDI3OC4yNjI5NTU3MDQ2OThWNDEuNlpNMjgyLjExOTQ5Nzk4NjU3NzIgMzguMjQ3MjQwMjY4NDU2MzhWMTkuMDY4NzU5NzMxNTQzNjIySDI4Ni42NTM1NDA5Mzk1OTczNUMyOTIuNDIwOTgyNTUwMzM1NTcgMTkuMDY4NzU5NzMxNTQzNjIyIDI5NS4yODczMzE1NDM2MjQyIDIyLjYyOTk4MTIwODA1MzY5MiAyOTUuMjg3MzMxNTQzNjI0MiAyOC42MjMyNTYzNzU4Mzg5MjhDMjk1LjI4NzMzMTU0MzYyNDIgMzQuNjUxMjc1MTY3Nzg1MjM2IDI5Mi40MjA5ODI1NTAzMzU1NyAzOC4yNDcyNDAyNjg0NTYzOCAyODYuMzkyOTYzNzU4Mzg5MjcgMzguMjQ3MjQwMjY4NDU2MzhaIE0zMTQuMjg3NDcxMTQwOTM5NiAxNS43MTU5OTk5OTk5OTk5OThIMzEwLjQzMDkyODg1OTA2MDQzVjQxLjZIMzE0LjI4NzQ3MTE0MDkzOTZaIE0zMjQuOTgzODg0NTYzNzU4NCAxOS4xMDM1MDMzNTU3MDQ2OTZIMzMzLjIzNTQ5NTMwMjAxMzRWNDEuNkgzMzcuMTA5NDA5Mzk1OTczMTZWMTkuMTAzNTAzMzU1NzA0Njk2SDM0NS4zMjYyNzY1MTAwNjcxNVYxNS43MTU5OTk5OTk5OTk5OThIMzI0Ljk4Mzg4NDU2Mzc1ODRaJyBmaWxsPScjRjJGMkYyJy8+PC9zdmc+Cg==" alt="b.IA Credit">
+  <svg class="favo" viewBox="0 0 400 430" fill="none" stroke="#5C3A1E" stroke-width="5" aria-hidden="true">
+    <polygon points="200,10 270,50 270,130 200,170 130,130 130,50"/>
+    <polygon points="340,10 410,50 410,130 340,170 270,130 270,50"/>
+    <polygon points="130,130 200,170 200,250 130,290 60,250 60,170"/>
+    <polygon points="270,130 340,170 340,250 270,290 200,250 200,170"/>
+    <polygon points="200,250 270,290 270,370 200,410 130,370 130,290"/>
+    <polygon points="340,250 410,290 410,370 340,410 270,370 270,290"/>
+  </svg>
+  <h1>b.IA Credit Hive</h1>
+  <div class="barra"></div>
+  <p class="sub">Manual prático. Da instalação à entrega final, com todos os comandos, as opções de cada um e as saídas reais.</p>
+  <div class="meta">
+    <strong>Para</strong> devs, tech leads, QA, PO e PM, estagiários e gestão da BU Crédito<br>
+    <strong>Plugin</strong> bia-credit-hive · versão 2.x da main de 16/12/2026 · 10 especialistas · 24 comandos · 8 portões humanos<br>
+    <strong>Ferramentas</strong> VS Code (chat no harness Copilot) e GitHub Copilot app · Git Bash · Node 22 ou 24<br>
+    <strong>Atualizado em</strong> 16/12/2026 · uso interno
+  </div>
+</section>
+
+<section class="sumario cap">
+  <h1>Sumário</h1>
+  <ol>
+    <li><span class="n">0</span><span>Como usar este manual</span></li>
+    <li class="parte"><span></span><span>Parte 1 · Preparar</span></li>
+    <li><span class="n">1</span><span>Instalar<small>Pré-requisitos e como conferir cada um · Instalar no Copilot app e no VS Code</small></span></li>
+    <li><span class="n">2</span><span>Preparar o repositório com o init<small>Rodar · Ler cada linha da saída · Como resolver · Canário · Pasta da squad com vários repositórios</small></span></li>
+    <li><span class="n">3</span><span>Configurar para o seu time<small>verificacao.json · padroes.md · perfil do projeto · bchive.json · Vault · executores · modelo por fase</small></span></li>
+    <li><span class="n">4</span><span>Conferir tudo e fazer o passeio<small>doctor · tour</small></span></li>
+    <li class="parte"><span></span><span>Parte 2 · Entregar uma mudança, do ticket à PR fechada</span></li>
+    <li><span class="n">5</span><span>Branch e intenção<small>Branch com o ticket · /bch-ticket · /bch-start · na pasta da squad</small></span></li>
+    <li><span class="n">6</span><span>Discovery<small>/bch-triagem · /bch-grill · /bch-prototipo · o briefing · um briefing por repositório</small></span></li>
+    <li><span class="n">7</span><span>Plano e revisão da spec<small>/bch-plan e opções · proposta e fatias · validar · fatias · revisão da spec</small></span></li>
+    <li><span class="n">8</span><span>Aprovar a spec</span></li>
+    <li><span class="n">9</span><span>Implementar fatia a fatia<small>/bch-implement e opções · verificação · Toca · commit · árvore</small></span></li>
+    <li><span class="n">10</span><span>Revisão de código</span></li>
+    <li><span class="n">11</span><span>Archive e PR</span></li>
+    <li><span class="n">12</span><span>QA</span></li>
+    <li><span class="n">13</span><span>Fechar: registro, notas para o Vault e lições</span></li>
+    <li class="parte"><span></span><span>Parte 3 · Todas as outras possibilidades</span></li>
+    <li><span class="n">14</span><span>Desvios, com o comando de cada um</span></li>
+    <li><span class="n">15</span><span>Vault: do código para a base da tribo</span></li>
+    <li><span class="n">16</span><span>Lições do time</span></li>
+    <li><span class="n">17</span><span>Agentes da squad como executores</span></li>
+    <li><span class="n">18</span><span>Mapa do projeto</span></li>
+    <li><span class="n">19</span><span>Uso e métricas</span></li>
+    <li><span class="n">20</span><span>Auditoria e outros utilitários</span></li>
+    <li><span class="n">21</span><span>Solução de problemas</span></li>
+    <li class="parte"><span></span><span>Parte 4 · Referência completa</span></li>
+    <li><span class="n">22</span><span>Comandos do chat, com argumentos</span></li>
+    <li><span class="n">23</span><span>Comandos de terminal, com opções</span></li>
+    <li><span class="n">24</span><span>Arquivos e configurações</span></li>
+    <li><span class="n">25</span><span>Cola de uma página</span></li>
+  </ol>
+</section>
+
+<!-- 0 -->
+<section class="cap">
+  <h1><span class="n">0</span>Como usar este manual</h1>
+  <p class="lede">Siga a Parte 1 uma vez por máquina e por repositório. Depois, a Parte 2 é o roteiro de toda mudança. A Parte 3 cobre o que foge do caminho principal, e a Parte 4 é para consulta.</p>
+  <h2>Convenções</h2>
+  <table>
+    <thead><tr><th style="width:36%">Você vê</th><th>Significa</th></tr></thead>
+    <tr><td><code>/bch-plan</code></td><td>Comando de <strong>chat</strong>, na forma do <strong>GitHub Copilot app</strong>. No <strong>VS Code</strong>, acrescente o nome do plugin: <code>/bia-credit-hive:bch-plan</code>. O Hive sempre imprime as duas formas.</td></tr>
+    <tr><td><code>$ node .bchive/bin/bchive.mjs …</code></td><td>Comando de <strong>terminal</strong>, no <strong>Git Bash</strong>, da <strong>raiz do repositório</strong>. Não digite o <code>$</code>.</td></tr>
+    <tr><td><code>&lt;id&gt;</code></td><td>O id da mudança: <code>&lt;TICKET&gt;-&lt;assunto&gt;</code>, por exemplo <code>DEMO-1-limite-de-parcelas</code>.</td></tr>
+    <tr><td><code>[--opcao]</code></td><td>Opcional. <code>a | b</code>: um ou outro.</td></tr>
+    <tr><td><span class="pill portao">Portão</span></td><td>Só uma pessoa roda, no próprio terminal. O plugin nega ao agente.</td></tr>
+    <tr><td><span class="pill agente">Agente</span></td><td>O especialista que precisa estar selecionado no seletor de agente do chat, num chat novo.</td></tr>
+  </table>
+  <p>Para encurtar, a partir daqui <code>bchive</code> quer dizer <code>node .bchive/bin/bchive.mjs</code>. O mesmo vale para <code>okf</code>, <code>uso</code> e <code>bchivemap</code> (<code>node .bchive/bin/okf.mjs</code> e assim por diante). Para não digitar o caminho todo, você pode criar atalhos no seu <code>~/.bashrc</code>:</p>
+<pre class="code">alias bchive='node .bchive/bin/bchive.mjs'
+alias okf='node .bchive/bin/okf.mjs'
+alias uso='node .bchive/bin/uso.mjs'
+alias bchivemap='node .bchive/bin/bchivemap.mjs'</pre>
+  <p>O exemplo que atravessa o manual é real: a mudança <strong>DEMO-1</strong>, "limite de parcelas na renegociação", a mesma do passeio guiado. Todas as saídas de terminal deste manual foram copiadas da execução do plugin; os números (nós do mapa, versões) variam no seu repositório.</p>
+  <h2>O caminho inteiro, numa linha</h2>
+  <div class="fluxo"><span>install</span><i>→</i><span>/bch-init</span><i>→</i><span>/bch-configurar</span><i>→</i><span>branch</span><i>→</i><span>/bch-start</span><i>→</i><span>/bch-triagem</span><i>→</i><span>/bch-plan</span><i>→</i><span class="p">aprovar-spec</span><i>→</i><span>/bch-implement</span><i>→</i><span class="p">commit</span><i>→</i><span>revisão</span><i>→</i><span>/bch-archive</span><i>→</i><span class="p">PR</span><i>→</i><span class="p">qa-ok</span><i>→</i><span>/bch-fechar</span><i>→</i><span class="p">commit e merge</span></div>
+  <h2>Quatro regras que evitam quase todo problema</h2>
+  <ol class="regras">
+    <li><strong>Uma fase por chat.</strong> Cada fase começa num chat novo, com o agente da fase selecionado. Uma mudança passa por quatro chats: discovery, plano, implementação e archive.</li>
+    <li><strong>Siga o bloco "Próximo passo".</strong> Toda fase termina com ele: o que terminou, quem faz e o comando pronto. No init e no doctor, o bloco <strong>Como resolver</strong> faz o mesmo para cada item que não está ok.</li>
+    <li><strong>Erro é literal.</strong> Leia o <code>motivo</code> e o <code>o que fazer</code> do bloco <code>ERRO bchive</code>. Repetir o comando sem mudar nada não resolve.</li>
+    <li><strong>Git é seu.</strong> O Hive nunca commita, nunca faz push e nunca abre PR. Também nunca roda um portão.</li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="cap">
+  <h1><span class="n">1</span>Instalar</h1>
+  <p class="lede">Uma vez por máquina. Uns cinco minutos.</p>
+  <h2>1.1 Pré-requisitos e como conferir</h2>
+  <table>
+    <thead><tr><th style="width:22%">Item</th><th style="width:38%">Como conferir</th><th>Se faltar</th></tr></thead>
+    <tr><td class="k">VS Code com Copilot, ou GitHub Copilot app</td><td>No VS Code, o chat precisa estar no harness <strong>Copilot</strong> (seletor no rodapé do chat), não no Local.</td><td>Peça o Copilot pelo catálogo de software.</td></tr>
+    <tr><td class="k">Git Bash</td><td><code>$ bash --version</code></td><td>Vem com o Git for Windows (catálogo de software).</td></tr>
+    <tr><td class="k">Node 22 ou 24</td><td><code>$ node -v</code> (no terminal do VS Code, para provar que está no PATH dele)</td><td>Peça pelo catálogo de software. Depois, feche e abra o VS Code. Abaixo do 22, init e configurar param; versão ímpar ou acima do 24 só avisa.</td></tr>
+    <tr><td class="k">Repositório Git</td><td><code>$ git rev-parse --show-toplevel</code> deve dar a pasta aberta no VS Code</td><td>Abra o repositório pela raiz. Pasta da squad com vários clones lado a lado também serve (capítulo 2.6).</td></tr>
+    <tr><td class="k">Plugin reusable-ai</td><td>Lista de plugins instalados do Copilot</td><td><strong>Só se a squad publica no Vault.</strong> Instale pelo marketplace. Sem ele o init segue, com o item <code>reusable-ai</code> pendente.</td></tr>
+    <tr><td class="k">Ticket no Jira</td><td>Chave no formato <code>ABC-123</code></td><td>Abra a task antes de começar a mudança.</td></tr>
+  </table>
+  <p>Não há <code>npm install</code>, nem dependência, nem rede extra, nem permissão de administrador.</p>
+  <h2>1.2 Instalar o plugin</h2>
+  <div class="duas">
+    <div class="box"><h3>GitHub Copilot app</h3>
+      <ol class="passos">
+        <li>Abra o README do repositório do plugin e clique em <strong>Instalar no GitHub Copilot app</strong>. Ou, no app, abra a lista de plugins, procure <code>bia-credit-hive</code> no marketplace do banco e instale.</li>
+        <li>Se a squad publica no Vault, instale também o reusable-ai.</li>
+        <li>Abra um chat, digite <code>/bch</code>: a lista deve mostrar os comandos do Hive.</li>
+      </ol></div>
+    <div class="box"><h3>VS Code</h3>
+      <ol class="passos">
+        <li>No README do plugin, clique em <strong>Instalar no VS Code</strong>, ou procure <code>bia-credit-hive</code> na lista de plugins do Copilot.</li>
+        <li>Se a squad publica no Vault, instale também o reusable-ai.</li>
+        <li>Rode <strong>Developer: Reload Window</strong> (Ctrl+Shift+P).</li>
+        <li>No chat, confira o harness Copilot, abra o seletor de agente: <code>bchive</code> deve aparecer. Digite <code>/bia-credit-hive:</code> e veja os comandos.</li>
+      </ol></div>
+  </div>
+  <div class="callout"><b class="t">Copilot app: cuidado com /init, /plan e /review</b><p>O app tem comandos próprios com esses nomes. Por isso todo comando do Hive começa com <code>bch-</code>. Digite sempre <code>/bch-init</code>, <code>/bch-plan</code>, <code>/bch-review</code>.</p></div>
+</section>
+
+<!-- 2 -->
+<section class="cap">
+  <h1><span class="n">2</span>Preparar o repositório com o init</h1>
+  <p class="lede">Uma vez por repositório, e de novo a cada atualização do plugin. Pode rodar quantas vezes quiser.</p>
+  <h2>2.1 Rodar</h2>
+  <p>O init copia o núcleo para <code>.bchive/bin/</code>, cria os arquivos do time que faltam, põe <code>.bchive/</code> no <code>.git/info/exclude</code> (nunca no <code>.gitignore</code>), registra a pasta nesta máquina (os hooks ignoram um <code>.bchive/</code> sem esse registro), monta o mapa, gera o rascunho do perfil do projeto e confere tudo. Ele <strong>não mexe em <code>.git/hooks</code></strong>.</p>
+  <ol class="passos">
+    <li>Abra o repositório pela raiz (ou a pasta da squad, capítulo 2.6).</li>
+    <li>Abra um chat novo e selecione o agente <span class="pill agente">bchive</span>.</li>
+    <li>Envie <code>/bch-init</code> (VS Code: <code>/bia-credit-hive:bch-init</code>).</li>
+    <li>O agente pergunta uma vez se você quer os <strong>hooks do Git do mapa</strong>. São opcionais: o mapa já se atualiza antes de cada consulta; com eles, também em checkout, merge e commit. Só com o seu sim ele passa <code>--git-hooks</code>.</li>
+    <li>No mesmo chat, o init roda o canário (a prova de que o revisor não vê a conversa). Deixe terminar.</li>
+  </ol>
+  <h2>2.2 A saída, real</h2>
+<pre class="term">b.IA Credit Hive 2.x preparado em demo
+  núcleo       28 arquivo(s) em .bchive/bin/
+  do time      9 arquivo(s) criado(s) em .bchive/
+  referências  10 arquivo(s) em .bchive/referencias/
+  Git          .bchive/ acrescentado ao .git/info/exclude
+  registro     pasta registrada nesta máquina
+
+b.IA Credit Hive init · 2.x · demo · com correções seguras
+  <span class="ok">ok</span>         node               Node 22.23.0
+  <span class="ok">ok</span>         git                branch main
+  <span class="ok">ok</span>         plugin             bia-credit-hive 2.x, núcleo em .bchive/bin
+  <span class="ok">ok</span>         plugin-conteudo    10 agentes e 24 skills no plugin
+  <span class="ok">ok</span>         hooks              6 eventos no plugin; o script responde fora da pasta do repositório e a guarda de veredito nega. Se o VS Code roda os hooks, quem prova é o canário
+  <span class="ok">ok</span>         git-exclude        harness fora do Git (.git/info/exclude)
+  <span class="ok">ok</span>         mapa               nós 2, arestas 1
+  <span class="ok">ok</span>         git-hooks          opcionais, não instalados: o mapa se atualiza antes de cada consulta. Para atualizar também em checkout, merge e commit, rode o init do plugin com --git-hooks
+  <span class="ok">ok</span>         uso                contagens em ~/.bchive/uso (nunca prompt, resposta ou código)
+  <span class="am">aviso</span>      tokens             sem telemetria do Agent Host nesta máquina: o relatório sai sem tokens (depende da configuração gerenciada da TI; nada a fazer no repositório)
+  <span class="am">PENDENTE</span>   canário            não rodou: o /bch-init (Copilot app) ou /bia-credit-hive:bch-init (VS Code) roda neste chat (ou /bch-canario (Copilot app) ou /bia-credit-hive:bch-canario (VS Code))
+  <span class="ok">ok</span>         ticket-no-nome     change-id = &lt;TICKET&gt;-&lt;slug&gt; (ticket obrigatorio)
+  <span class="ok">ok</span>         agentes            nenhum agente fora do fluxo nesta máquina; para criar um executor da stack: /bch-agentes (Copilot app) ou /bia-credit-hive:bch-agentes (VS Code)
+  <span class="ok">ok</span>         executores         2 registrado(s), 0 descoberto(s) nesta máquina (16/12/2026)
+  <span class="am">PENDENTE</span>   verificacao        .bchive/verificacao.json parece o molde de MFE Angular: /bch-configurar (Copilot app) ou /bia-credit-hive:bch-configurar (VS Code) verificacao propõe a partir do repositório e prova cada comando
+  <span class="am">PENDENTE</span>   padroes            .bchive/padroes.md ainda tem os exemplos: /bch-configurar (Copilot app) ou /bia-credit-hive:bch-configurar (VS Code) padroes rascunha a partir do mapa de padrões, para o time aprovar
+  <span class="ok">corrigido</span>  perfil             rascunho gerado em .bchive/estado/perfil-projeto.md (fora do Git, só nomes e contagens): o discovery e o plano já o leem; o time revisa e grava com node .bchive/bin/contexto.mjs --perfil --gravar
+  <span class="am">aviso</span>      vault              nenhum Vault achado: se a tribo tem, grave em .bchive/bchive.json "vault": { "caminho": "&lt;pasta&gt;" } (no VS Code a pasta de instalação não é documentada); se não tem, "vault": { "tribo": "sem-vault" }. Sem isso, o discovery pergunta a cada conversa
+  <span class="am">PENDENTE</span>   reusable-ai        plugin reusable-ai não encontrado: só o fluxo do Vault usa (ele define a regra OKF). Se a squad publica no Vault, instale o reusable-ai; … Sem isso nada trava: as notas do Vault são conferidas pela cópia interna, com aviso
+
+13 pronto(s), 4 pendente(s), 2 aviso(s), 0 grave(s). Registro: .bchive/estado/init.json
+
+<span class="am">Como resolver</span>
+  <span class="am">PENDENTE</span> canário
+    quem faz:  agente bchive
+    onde:      com a pasta do repositório aberta: o próprio chat do /bch-init (o passo 2 dele roda o canário) ou um chat novo
+    no chat:   /bch-canario (Copilot app) ou /bia-credit-hive:bch-canario (VS Code)
+  <span class="am">PENDENTE</span> verificacao
+    quem faz:  agente bchive, num chat novo
+    onde:      com a pasta do repositório aberta
+    no chat:   /bch-configurar verificacao (Copilot app) ou /bia-credit-hive:bch-configurar verificacao (VS Code)
+  <span class="am">PENDENTE</span> padroes
+    quem faz:  agente bchive, num chat novo
+    onde:      com a pasta do repositório aberta
+    no chat:   /bch-configurar padroes (Copilot app) ou /bia-credit-hive:bch-configurar padroes (VS Code)
+  <span class="am">PENDENTE</span> reusable-ai
+    quem faz:  o dev
+    onde:      marketplace de plugins do banco (GitHub Copilot app ou VS Code)
+    passo:     só se a squad publica no Vault: instale o plugin reusable-ai; senão, nada a fazer
+  <span class="am">aviso</span> tokens
+    quem faz:  a TI do banco
+    onde:      configuração gerenciada do VS Code
+    passo:     habilitar a telemetria do Agent Host; o dev não tem nada a fazer no repositório nem nesta máquina
+  <span class="am">aviso</span> vault
+    quem faz:  o dev, no editor (o agente bchive não edita este arquivo)
+    onde:      .bchive/bchive.json
+    passo:     acrescente "vault": { "caminho": "&lt;pasta do Vault da tribo&gt;" }; se a tribo não tem Vault, "vault": { "tribo": "sem-vault" }</pre>
+  <h2>2.3 O que cada nível pede de você</h2>
+  <table>
+    <thead><tr><th style="width:22%">Nível</th><th>Significa</th></tr></thead>
+    <tr><td class="k">ok</td><td>Pronto.</td></tr>
+    <tr><td class="k">corrigido</td><td>O init resolveu sozinho, de forma segura.</td></tr>
+    <tr><td class="k">aviso</td><td>Não impede o uso. Leia e decida.</td></tr>
+    <tr><td class="k">PENDENTE</td><td>Falta um passo; o bloco Como resolver diz qual, quem faz e onde.</td></tr>
+    <tr><td class="k">GRAVE</td><td>Para tudo até resolver. Nada mais roda com a instalação quebrada.</td></tr>
+  </table>
+  <h2>2.4 O bloco Como resolver</h2>
+  <p>A saída fecha com ele. Para cada linha que não é <code>ok</code>, diz <strong>quem faz</strong> (você, o agente bchive, o time ou a TI), <strong>onde</strong> (que pasta aberta, que chat, que arquivo) e o <strong>comando ou a mensagem inteira</strong>. O agente mostra o bloco como saiu, sem recontar nem inventar passo. Siga-o de cima para baixo. As linhas mais comuns:</p>
+  <table>
+    <thead><tr><th style="width:24%">Linha</th><th>O que fazer</th></tr></thead>
+    <tr><td class="k">PENDENTE canário</td><td>Rode o init (ou <code>/bch-canario</code>) neste chat, com o agente <code>bchive</code>. Ver 2.5.</td></tr>
+    <tr><td class="k">PENDENTE verificacao</td><td><code>/bch-configurar verificacao</code> (capítulo 3).</td></tr>
+    <tr><td class="k">PENDENTE padroes</td><td><code>/bch-configurar padroes</code> (capítulo 3).</td></tr>
+    <tr><td class="k">corrigido / PENDENTE perfil</td><td>Revise <code>.bchive/estado/perfil-projeto.md</code> e grave com <code>node .bchive/bin/contexto.mjs --perfil --gravar</code> (capítulo 3).</td></tr>
+    <tr><td class="k">PENDENTE reusable-ai</td><td>Só se a squad publica no Vault: instale o reusable-ai. Se já está instalado e o Hive não acha (comum no VS Code, que não documenta a pasta dos plugins), grave o caminho em <code>.bchive/bchive.json</code>: <code>"reusableAi": { "caminho": "C:/…/reusable-ai" }</code>, a pasta que tem <code>.github/actions/catalog/cli.mjs</code>. Instalado sem o validador do catálogo também não trava: as notas são conferidas pela cópia interna, com aviso.</td></tr>
+    <tr><td class="k">aviso vault</td><td>Tribo com Vault: <code>"vault": { "caminho": "&lt;pasta&gt;" }</code>. Sem Vault: <code>"vault": { "tribo": "sem-vault" }</code>. Sem isso, o discovery pergunta a cada conversa.</td></tr>
+    <tr><td class="k">aviso tokens</td><td>Nada a fazer no repositório: depende da TI (capítulo 19).</td></tr>
+    <tr><td class="k">ATENÇÃO verificacao.json</td><td>O init achou comandos de verificação que o plugin não propôs. O agente mostra e pergunta se são do time; só com o seu sim roda de novo com <code>--aceitar-verificacao</code>.</td></tr>
+    <tr><td class="k">Node abaixo do 22</td><td>Instale o 22 ou o 24, feche e abra o VS Code, rode o init de novo.</td></tr>
+  </table>
+  <p>Para o init corrigir sozinho o que for seguro, no terminal: <code>$ bchive init --corrigir</code>. Para a saída em JSON: <code>--json</code>. O registro completo fica em <code>.bchive/estado/init.json</code>.</p>
+  <h2>2.5 O canário</h2>
+  <p>O canário prova, na sua máquina, duas coisas: que o revisor (o "peixinho") nasce sem a conversa e só com leitura e busca, e que os hooks do plugin rodam. Ele vale para a versão do VS Code em que passou; quando ela muda, o init pede de novo.</p>
+  <table>
+    <thead><tr><th style="width:40%">Comando (agente <span class="pill agente">bchive</span>)</th><th>O que faz</th></tr></thead>
+    <tr><td><code>/bch-canario</code></td><td>O teste inteiro, neste chat.</td></tr>
+    <tr><td><code>/bch-canario conferir</code></td><td>Só confere a última resposta gravada.</td></tr>
+    <tr><td><code>/bch-canario aplicar</code></td><td>Com o isolamento confirmado, liga a conferência do pacote de revisão.</td></tr>
+  </table>
+  <table>
+    <thead><tr><th style="width:40%">Resultado</th><th>O que fazer</th></tr></thead>
+    <tr><td>"isolamento confirmado"</td><td>Nada. Siga.</td></tr>
+    <tr><td>"NENHUM evento registrado"</td><td>Os hooks não rodaram nesta janela: <strong>Developer: Reload Window</strong> e repita.</td></tr>
+    <tr><td>"INCONCLUSIVO"</td><td>O peixinho recusou ou explicou em vez de responder. Repita num chat novo; se repetir, troque o modelo do chat.</td></tr>
+    <tr><td>ferramentas "FORA DO PERMITIDO"</td><td>O chat está no harness Local. Troque para o Copilot e repita.</td></tr>
+    <tr><td>"isolamento FALHOU"</td><td>A revisão padrão não é confiável nesta máquina até investigar; o caminho é o modo <code>estrito</code> da revisão.</td></tr>
+  </table>
+  <h2>2.6 Pasta da squad com vários repositórios</h2>
+  <p>Se você abre no VS Code a pasta da squad, com o BFF, o front e outros clones lado a lado, rode o mesmo <code>/bch-init</code> nela. A pasta não é um repositório: o init lista os repositórios que achou e <strong>não prepara nada</strong> até você escolher.</p>
+<pre class="term">Pasta com 2 repositório(s), fora de Git: o b.IA Credit Hive prepara cada repositório, não a pasta.
+  bff
+  front
+
+Nada foi preparado. Rode de novo com --repo &lt;pasta&gt; para cada repositório escolhido: --repo bff --repo front</pre>
+  <p>O agente pergunta quais preparar (e a pergunta dos hooks do Git, uma vez para todos) e roda de novo com um <code>--repo</code> por escolhido. Cada repositório é preparado como se o init rodasse dentro dele; um que falha não para os outros. A saída é curta de propósito: uma linha por repositório e um único Como resolver, que diz em que repositórios cada item vale.</p>
+<pre class="term"><span class="am">=== pasta squad ===</span>
+  bff                      preparado · 13 pronto(s), 4 pendente(s), 2 aviso(s), 0 grave(s)
+  front                    preparado · 13 pronto(s), 4 pendente(s), 2 aviso(s), 0 grave(s)
+  registro                 2 repositório(s) desta pasta valem para os hooks nesta máquina: bff, front
+  dados da pasta           .bchive/mapa/resumo.md e .bchive/estado/workspace.json; só dados, os scripts são sempre os do plugin
+
+<span class="am">Como resolver</span>
+  <span class="am">PENDENTE</span> canário · em bff, front (um por vez)
+    quem faz:  agente bchive
+    onde:      com a pasta do repositório aberta: o próprio chat do /bch-init (o passo 2 dele roda o canário) ou um chat novo
+    no chat:   /bch-canario (Copilot app) ou /bia-credit-hive:bch-canario (VS Code)
+  …
+  <span class="am">PENDENTE</span> reusable-ai · uma vez nesta máquina
+  …
+Detalhe de cada repositório: &lt;repositório&gt;/.bchive/estado/init.json</pre>
+  <ul class="lista">
+    <li>A pasta de cima ganha um <code>.bchive/</code> <strong>só de dados</strong>: <code>mapa/resumo.md</code> (o que existe em cada repositório) e <code>estado/workspace.json</code>. Nunca <code>bin/</code>, <code>bchive.json</code> nem <code>verificacao.json</code>: da pasta, os scripts são sempre os do plugin.</li>
+    <li>Canário, configurar e o doctor detalhado são de cada repositório: rode num chat aberto na pasta daquele repositório.</li>
+    <li>Da pasta da squad funcionam o <code>/bch-start</code>, o <code>/bch-doctor</code> (uma linha por repositório), o <code>/bch-mapa</code> (query, explain, resumo, status) e o discovery (capítulos 5 e 6). Escrita cruzada entre repositórios é negada.</li>
+    <li>Pasta sem nenhum repositório embaixo: o init para com <code>esta pasta não é um repositório Git nem contém repositórios</code>.</li>
+  </ul>
+  <h2>2.7 Atualizar o plugin depois</h2>
+  <p>O marketplace atualiza o plugin. No próximo chat, o Hive avisa: "núcleo em .bchive/bin é x e o plugin instalado é y". Rode <code>/bch-init</code> uma vez em cada repositório (ou na pasta da squad). Os arquivos do time não são tocados.</p>
+</section>
+
+<!-- 3 -->
+<section class="cap">
+  <h1><span class="n">3</span>Configurar para o seu time</h1>
+  <p class="lede">O processo é o mesmo em qualquer stack. O que muda de um repositório para outro são estes arquivos. Faça uma vez; o tech lead revisa.</p>
+  <h2>3.1 Verificações: .bchive/verificacao.json</h2>
+  <p>Diz que comandos provam que uma fatia está boa (lint, tipos, testes, compilação), por camada. A verificação roda só nas camadas e nos arquivos que a mudança tocou, e separa o que a mudança introduziu (<strong>BLOQUEANTE</strong>) do que já existia (<strong>PRÉ-EXISTENTE</strong>, contado e nunca bloqueante).</p>
+  <table>
+    <thead><tr><th style="width:42%">Onde</th><th>Comando</th></tr></thead>
+    <tr><td>Chat, qualquer agente com terminal</td><td><code>/bch-configurar verificacao</code></td></tr>
+    <tr><td>Terminal: propor e ver o diff</td><td><code>$ node .bchive/bin/configurar.mjs verificacao</code></td></tr>
+    <tr><td>Terminal: rodar cada comando uma vez por camada</td><td><code>$ node .bchive/bin/configurar.mjs verificacao --provar</code></td></tr>
+    <tr><td>Terminal: gravar (com backup do atual)</td><td><code>$ node .bchive/bin/configurar.mjs verificacao --gravar</code></td></tr>
+  </table>
+  <p>Saída real num repositório sem lint nem testes:</p>
+<pre class="term">O que o repositório tem:
+  código        src/app/
+  tsconfig      NÃO ACHEI (sem verificação de tipos)
+  eslint        NÃO ACHEI (sem lint)
+  testes        NÃO ACHEI
+Camadas propostas (uma por pasta de código):
+  feature        src/app/feature/**              1 arquivo(s), 0 spec(s)
+Proposta: .bchive/estado/verificacao.proposta.json
+Diferença para o verificacao.json atual: …</pre>
+  <p>Exemplo de arquivo (o molde de MFE Angular que o init cria):</p>
+<pre class="code">{
+  "verificacoes": {
+    "lint":   { "comando": "npx eslint -f json {arquivos}",
+                "comandoBase": "npx eslint -f json --stdin --stdin-filename {arquivo}",
+                "extensoes": [".ts", ".html"], "formato": "eslint-json", "classificacao": "base-stdin" },
+    "tipos":  { "comando": "npx tsc --noEmit --pretty false -p tsconfig.app.json",
+                "formato": "linhas", "regra": "tsc", "classificacao": "baseline",
+                "padrao": "^(?&lt;arquivo&gt;[^\\s(][^(]*)\\((?&lt;linha&gt;\\d+),\\d+\\): error (?&lt;mensagem&gt;.+)$" },
+    "testes": { "comando": "npx jest --ci --passWithNoTests --json --outputFile={saida} --findRelatedTests {arquivos}",
+                "comandoBaseline": "npx jest --ci --passWithNoTests --json --outputFile={saida} {raizes}",
+                "extensoes": [".ts"], "formato": "jest-json", "classificacao": "baseline" }
+  },
+  "camadas": {
+    "feature": { "arquivos": ["src/app/feature/**"], "verificacoes": ["lint", "tipos", "testes"] }
+  }
+}</pre>
+  <table>
+    <thead><tr><th style="width:20%">Campo</th><th>Para quê</th></tr></thead>
+    <tr><td class="k">comando</td><td>O que roda. <code>{arquivos}</code> recebe os arquivos tocados; <code>{saida}</code>, um arquivo temporário de saída.</td></tr>
+    <tr><td class="k">classificacao</td><td><code>base-stdin</code> (exato: roda na versão da base via stdin; só lint), <code>baseline</code> (exato: compara com a linha de base gravada antes do primeiro commit), <code>linhas-alteradas</code> (aproximado: só bloqueia achado em linha alterada).</td></tr>
+    <tr><td class="k">pasta</td><td>Opcional: pasta onde o comando roda (front numa subpasta, módulo Maven ou Gradle).</td></tr>
+    <tr><td class="k">camadas</td><td>Que verificações valem para que pastas.</td></tr>
+  </table>
+  <div class="callout"><b class="t">Comando com marcador roda sem shell</b><p>Um comando com <code>{arquivos}</code>, <code>{arquivo}</code>, <code>{saida}</code> ou <code>{raizes}</code> roda sem shell: cada nome de arquivo chega à ferramenta como um argumento. Por isso não use pipe, <code>&amp;&amp;</code> nem redirecionamento nele, e no Windows comece com <code>npx</code>, <code>node</code> ou um <code>.exe</code>. Nome de arquivo que começa com <code>-</code> é recusado. Comando sem marcador roda como antes.</p></div>
+  <p>Exemplo para um BFF Java com Maven numa subpasta (sem marcador; Java só compila, os testes ficam no pipeline do time):</p>
+<pre class="code">"compilar-bff": { "comando": "mvn -q compile", "pasta": "bff", "formato": "linhas", "classificacao": "linhas-alteradas" }</pre>
+  <h2>3.2 Regras do time: .bchive/padroes.md</h2>
+  <p>As regras em texto que a revisão de padrões usa para bloquear. Mantenha curto: tudo aqui é lido pelos agentes.</p>
+  <table>
+    <thead><tr><th style="width:42%">Onde</th><th>Comando</th></tr></thead>
+    <tr><td>Chat</td><td><code>/bch-configurar padroes</code> (o agente rascunha a partir do mapa de padrões)</td></tr>
+    <tr><td>Terminal: mapa de padrões e fontes do rascunho</td><td><code>$ node .bchive/bin/configurar.mjs padroes</code></td></tr>
+    <tr><td>Terminal: gravar o rascunho aprovado</td><td><code>$ node .bchive/bin/configurar.mjs padroes --gravar</code></td></tr>
+    <tr><td>Contar os jeitos de fazer por camada (Angular)</td><td><code>$ node .bchive/bin/mapear-padroes.mjs [raiz] [--saida &lt;arquivo&gt;]</code></td></tr>
+  </table>
+  <p>Já tem regras em arquivos do time (por exemplo em <code>docs/</code>)? Liste-os em <code>"instrucoes": { "doTime": ["docs/padroes-front.md"] }</code> no <code>bchive.json</code>: a revisão passa a poder bloquear por eles.</p>
+  <h2>3.3 Perfil do projeto</h2>
+  <p>Stack, camadas, verificações e pastas, num Markdown neutro que todo agente lê no começo. O init já gera o rascunho.</p>
+  <table>
+    <thead><tr><th style="width:50%">Comando</th><th>O que faz</th></tr></thead>
+    <tr><td><code>/bch-contexto perfil</code></td><td>Cria ou atualiza o rascunho, no chat</td></tr>
+    <tr><td><code>$ node .bchive/bin/contexto.mjs --perfil</code></td><td>Rascunho em <code>.bchive/estado/perfil-projeto.md</code></td></tr>
+    <tr><td><code>$ node .bchive/bin/contexto.mjs --perfil --gravar [--substituir]</code></td><td>Grava em <code>conhecimento/projeto/perfil.md</code> (versionado)</td></tr>
+    <tr><td><code>$ bchive contexto src/app/feature</code></td><td>O que o perfil e as lições dizem dessas pastas</td></tr>
+  </table>
+  <div class="callout"><b class="t">Antes de gravar</b><p>O rascunho tem só nomes e contagens, nunca código nem valores de configuração. Revise e complete antes de gravar em repositório real.</p></div>
+  <h2>3.4 Vault e reusable-ai</h2>
+  <p>Em <code>.bchive/bchive.json</code>, uma das opções:</p>
+<pre class="code">"vault": { "caminho": "C:/repos/vault-credito" }   // pasta do Vault (plugin.json do Vault + pasta vault/)
+"vault": { "clone": "C:/repos/vault-credito" }     // clone local do repositório do Vault
+"vault": { "tribo": "sem-vault" }                  // a tribo não tem Vault</pre>
+  <p>Ordem de busca: <code>vault.caminho</code>, plugin do Vault instalado, <code>vault.clone</code>, <code>vault.tribo</code>. O doctor mostra o que achou. O reusable-ai só entra no fluxo do Vault (é o dono da regra OKF): sem ele, ou instalado sem o validador do catálogo, as notas são conferidas pela cópia interna das regras, com aviso.</p>
+  <h2>3.5 Modelo por fase (opcional)</h2>
+  <p>Para o time indicar um modelo por fase, em <code>bchive.json</code>. O bloco "Próximo passo" passa a mostrar qual escolher; o agente nunca troca de modelo sozinho.</p>
+<pre class="code">"modelos": { "discovery": "…", "plano": "…", "implementacao": "…", "arquivo": "…", "vault": "…" }</pre>
+  <h2>3.6 Executores da stack</h2>
+  <p>Se a squad tem um agente para a stack (Java, Angular, COBOL…), prepare-o como executor de fatia (capítulo 17) e confira:</p>
+<pre class="term">$ bchive executores
+registrados (executores.json):
+  bchive-implementador               padrao: qualquer fatia de código
+descobertos nesta máquina:
+  nenhum. O bchive-plan lista os subagentes que vê e registra com: bchive executores registrar --de &lt;arquivo&gt;</pre>
+  <h2>3.7 Personalização que você já tem</h2>
+  <p><code>AGENTS.md</code>, <code>.github/instructions/</code>, agentes, skills e hooks seus continuam valendo. Nada é exigido nem editado. No processo (fases, portões, Git), o fluxo vence; no jeito de escrever código, valem as suas instruções. Para ver o custo e os conflitos: <code>/bch-squad-audit</code> (capítulo 20).</p>
+</section>
+
+<!-- 4 -->
+<section class="cap">
+  <h1><span class="n">4</span>Conferir tudo e fazer o passeio</h1>
+  <p class="lede">Antes da primeira mudança de verdade.</p>
+  <h2>4.1 doctor: diagnóstico só de leitura</h2>
+  <p><code>/bch-doctor</code> no chat (qualquer agente com terminal), ou <code>$ bchive doctor</code> (<code>--json</code> para JSON). Faz tudo o que o init confere, sem corrigir nada, e acrescenta o shell, se o plugin está vivo nesta janela, as versões e o modelo por fase. Termina com o mesmo bloco Como resolver.</p>
+<pre class="term">b.IA Credit Hive doctor · 2.x · demo · só leitura, nada foi gravado
+  <span class="ok">ok</span>         node               Node 22.23.0
+  …
+  <span class="ok">ok</span>         mapa               construído: 2 nós (o doctor não atualiza o mapa)
+  <span class="ok">ok</span>         git-hooks          opcionais, não instalados: o mapa se atualiza antes de cada consulta. …
+  …
+  <span class="ok">ok</span>         shell              bash
+  <span class="ok">ok</span>         plugin-vivo        hooks do plugin rodando nesta janela (evento de 13 s atrás)
+  <span class="ok">ok</span>         versoes            b.IA Credit Hive 2.x (núcleo 2.x, última sessão …) · VS Code … · Copilot Chat … · Node 22.23.0
+  <span class="ok">ok</span>         modelos            modelo por fase não definido: cada agente usa o modelo escolhido no chat ("modelos" no bchive.json)
+
+16 pronto(s), 4 pendente(s), 2 aviso(s), 0 grave(s).
+
+<span class="am">Como resolver</span>
+  …
+
+Para o suporte (só versões e níveis; pode colar no chat do time):
+  b.IA Credit Hive: plugin 2.x, núcleo 2.x, última sessão …
+  VS Code … · Copilot Chat … · Node 22.23.0 · bash</pre>
+  <p>Na pasta da squad, o doctor dá uma linha por repositório e um Como resolver para todos:</p>
+<pre class="term">b.IA Credit Hive doctor · pasta squad · 2 repositório(s) registrado(s) · só leitura, nada foi gravado
+  <span class="am">PENDENTE</span>   bff                      15 pronto(s), 5 pendente(s), 3 aviso(s), 0 grave(s)
+  <span class="am">PENDENTE</span>   front                    15 pronto(s), 5 pendente(s), 3 aviso(s), 0 grave(s)
+
+<span class="am">Como resolver</span>
+  <span class="am">PENDENTE</span> canário · em bff, front (um por vez)
+  …</pre>
+  <h2>4.2 tour: o fluxo inteiro, sem risco</h2>
+  <p><code>/bch-tour</code>, ou no terminal <code>$ bchive tour</code> (passo 1), <code>$ bchive tour 2</code> … <code>6</code>. Roda os scripts reais num repositório de exemplo, na pasta temporária. Seu repositório não muda e nenhum portão roda.</p>
+<pre class="term">Passeio do b.IA Credit Hive · passo 1 de 6 · o caminho de uma mudança
+
+Repositório de exemplo criado em /tmp/bchive-tour-03ef3b63 (pasta temporária do sistema). O seu repositório não muda.
+
+Uma demanda passa por fases, cada uma num chat novo com o agente da fase:
+  1. Discovery: a dor vira briefing (agente bchive-discovery)
+  2. Plano: proposta com critérios e fatias (agente bchive-plan)
+  3. Revisão da spec por um revisor que não viu a conversa, e a sua aprovação no terminal
+  4. Implementação fatia a fatia (agente bchive-implement)
+  5. Revisão de código em três eixos, archive e resumo da PR
+  6. OK do QA e registro de conhecimento
+Os portões (aprovar a spec, aceitar uma revisão, o OK do QA) são seus: o agente nunca roda.
+Pasta da squad com vários repositórios: o init prepara os que você escolher, o discovery roda nela e salva um
+briefing por repositório afetado; do plano em diante, cada repositório segue na própria pasta. …
+
+Próximo passo do passeio: node .bchive/bin/tour.mjs 2</pre>
+  <p>No fim: <code>$ bchive tour limpar</code> apaga o exemplo.</p>
+</section>
+
+<!-- 5 -->
+<section class="cap">
+  <h1><span class="n">5</span>Branch e intenção</h1>
+  <p class="lede">A Parte 2 é o roteiro de toda mudança. Exemplo: DEMO-1, "a renegociação aceita qualquer número de parcelas; o backoffice recusa à mão os acordos acima de 12".</p>
+  <h2>5.1 Crie a branch com o ticket no nome</h2>
+<pre class="code">$ git switch main &amp;&amp; git pull
+$ git switch -c feature/DEMO-1-limite-de-parcelas</pre>
+  <p>O Hive tira o ticket da branch. Para ver ou fixar outro ticket na sessão:</p>
+  <table>
+    <thead><tr><th style="width:42%">Comando</th><th>O que faz</th></tr></thead>
+    <tr><td><code>/bch-ticket</code> ou <code>$ bchive ticket</code></td><td>Mostra o ticket da sessão (fixado, da proposta ou da branch)</td></tr>
+    <tr><td><code>/bch-ticket DEMO-1</code></td><td>Fixa o ticket</td></tr>
+    <tr><td><code>/bch-ticket --limpar</code></td><td>Volta a usar o da branch</td></tr>
+  </table>
+  <h2>5.2 Pergunte o caminho: /bch-start</h2>
+  <p>Em qualquer agente com terminal:</p>
+<pre class="code">/bch-start a renegociação precisa recusar acordos com mais de 12 parcelas (DEMO-1)</pre>
+  <p>Ele responde com a rota e para:</p>
+  <table>
+    <thead><tr><th style="width:22%">Rota</th><th>Quando</th></tr></thead>
+    <tr><td class="k">chat normal</td><td>Ajuste pequeno sem decisão: teste quebrado, texto, configuração. Sem fluxo.</td></tr>
+    <tr><td class="k">discovery</td><td>Feature, bug com regra de negócio, dor sem nada escrito.</td></tr>
+    <tr><td class="k">protótipo</td><td>Uma decisão que só se toma vendo funcionar.</td></tr>
+    <tr><td class="k">plano</td><td>Já existe um briefing completo.</td></tr>
+  </table>
+  <p>Com uma mudança já aberta, o <code>/bch-start</code> diz em que fase ela está e qual o próximo comando. No terminal, o mesmo:</p>
+<pre class="term">$ bchive estado
+branch: feature/DEMO-1-limite-de-parcelas | ticket: DEMO-1 (proposta de DEMO-1-limite-de-parcelas)
+- DEMO-1-limite-de-parcelas [esta branch] fase revisao-spec → /bch-review spec DEMO-1-limite-de-parcelas (Copilot app)
+  ou /bia-credit-hive:bch-review spec DEMO-1-limite-de-parcelas (VS Code)
+    estágios a revisar nesta versão (b9e68b4): design, prontidao
+
+$ bchive proximo
+<span class="am">Próximo passo</span>
+  terminou:   plano escrito
+  quem faz:   agente bchive-plan
+  no chat:    /bch-review spec DEMO-1-limite-de-parcelas   (GitHub Copilot app)
+              /bia-credit-hive:bch-review spec DEMO-1-limite-de-parcelas   (VS Code)
+  observação: no mesmo chat do plano; num chat novo, selecione o bchive-plan</pre>
+  <h2>5.3 Na pasta da squad</h2>
+  <p>Com a pasta da squad aberta (capítulo 2.6), o <code>/bch-start</code> roda o estado pelo script do plugin: uma linha por repositório preparado, com branch, mudança aberta, fase e o próximo passo, com a pasta a abrir.</p>
+<pre class="term">b.IA Credit Hive · pasta squad · 2 repositório(s) preparado(s) · só leitura, nada foi gravado
+  bff                      branch main · nenhuma mudança aberta
+  front                    branch main · nenhuma mudança aberta
+
+Demanda nova, ou que toca mais de um repositório: agente bchive, com a pasta squad aberta: /bch-start &lt;o que você quer fazer&gt; (Copilot app) ou /bia-credit-hive:bch-start &lt;o que você quer fazer&gt; (VS Code)</pre>
+  <ul class="lista">
+    <li><strong>Sem briefing:</strong> discovery nesta pasta (<code>/bch-grill</code> ou <code>/bch-triagem</code>); ele salva um briefing por repositório afetado.</li>
+    <li><strong>Com briefings:</strong> o plano de cada um roda num chat aberto na pasta daquele repositório, na ordem de dependência: quem fornece o contrato primeiro (o BFF antes do front).</li>
+    <li><strong>Demanda de um repositório só:</strong> abra a pasta dele e mande o <code>/bch-start</code> lá.</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section class="cap">
+  <h1><span class="n">6</span>Discovery</h1>
+  <p class="lede">Chat novo, agente <span class="pill agente">bchive-discovery</span>. Termina com um briefing de uma página.</p>
+  <h2>6.1 Escolha o manual</h2>
+  <table>
+    <thead><tr><th style="width:42%">Comando</th><th>Quando</th></tr></thead>
+    <tr><td><code>/bch-triagem &lt;caminho, #file ou texto do ticket&gt;</code></td><td>Ticket, incidente ou bug já escrito. Separa reprodução de esperado e pergunta só o que falta.</td></tr>
+    <tr><td><code>/bch-grill &lt;a necessidade em uma ou duas frases&gt;</code></td><td>Dor sem nada escrito. Até quatro rodadas de perguntas, na língua de quem usa. Atualiza o glossário.</td></tr>
+    <tr><td><code>/bch-prototipo &lt;a pergunta de design&gt;</code></td><td>Só vendo funcionar (layout, hierarquia, ordem dos passos, estados). Código descartável, fora de <code>src/</code>.</td></tr>
+  </table>
+  <p>Sem comando, o agente escolhe pela primeira mensagem e diz qual escolheu. Exemplos:</p>
+<pre class="code">/bch-triagem #file:docs/DEMO-1.md
+/bch-triagem DEMO-1: a renegociação aceita qualquer número de parcelas. O backoffice recusa à mão acima de 12.
+/bch-grill o gerente reclama que o acordo duplica
+/bch-prototipo o aviso de limite fica no campo ou num banner?</pre>
+  <h2>6.2 Como responder</h2>
+  <ul class="lista">
+    <li>O discovery <strong>não lê código</strong>, de propósito. O estado atual do sistema é pergunta para você.</li>
+    <li>Responda o que sabe; diga "não sei" quando não souber. Lacuna que impede descrever o esperado vira pergunta, nunca suposição.</li>
+    <li>Traga insumos como arquivo: Figma em <code>figma.md</code>, contrato OpenAPI da camada, export do ticket. Arquivo apontado por você é transcrito com a origem.</li>
+    <li>Vault: a cada mensagem o Hive monta o pacote de contexto com as notas do Vault da squad (sem Vault: perfil, padrões e regras do time). O que vem dali é premissa a confirmar, citada com a origem.</li>
+  </ul>
+  <h2>6.3 O briefing</h2>
+  <p>Fica em <code>.bchive/briefings/&lt;TICKET&gt;-&lt;assunto&gt;/briefing.md</code>, sem solução:</p>
+<pre class="code"># Briefing - Limite de parcelas na renegociação
+## Problema
+&gt; Origem: DEMO-1.
+&gt; A renegociação aceita qualquer número de parcelas. O backoffice recusa à mão os acordos acima de 12.
+## O que se espera
+A tela recusa mais de 12 parcelas com a mensagem "Máximo de 12 parcelas" e o acordo não é enviado.
+## Restrições
+## Fora do escopo
+## Insumos</pre>
+  <p>Para conferir as seções e os insumos antes do plano:</p>
+<pre class="term">$ bchive briefing .bchive/briefings/DEMO-1-limite/briefing.md
+.bchive/briefings/DEMO-1-limite/briefing.md: ok</pre>
+  <p>O discovery termina com o "Próximo passo" apontando para o plano, num chat novo.</p>
+  <h2>6.4 Na pasta da squad: um briefing por repositório</h2>
+  <p>Rodando na pasta da squad, o discovery lê o <code>.bchive/mapa/resumo.md</code> da pasta e o pacote de contexto de cada repositório. <strong>Quais repositórios a demanda toca é pergunta obrigatória da primeira rodada</strong>, nunca suposição.</p>
+  <ul class="lista">
+    <li>Um briefing por repositório afetado, em <code>&lt;repositório&gt;/.bchive/briefings/&lt;TICKET&gt;-&lt;assunto&gt;/</code>, com o mesmo nome de pasta em todos. Cada um tem só o que aquele repositório precisa: a própria camada do contrato, os próprios insumos e restrições.</li>
+    <li>Cada briefing fecha "Prazo e ticket" com as linhas <code>Projeto:</code> e <code>Relacionado:</code> apontando para o outro.</li>
+    <li>Termo novo do glossário vai para o <code>glossario.md</code> de cada repositório afetado.</li>
+    <li>A saída lista os briefings em ordem de dependência, quem fornece o contrato primeiro. Cada plano roda num chat aberto na pasta daquele repositório.</li>
+  </ul>
+</section>
+
+<!-- 7 -->
+<section class="cap">
+  <h1><span class="n">7</span>Plano e revisão da spec</h1>
+  <p class="lede">Chat novo, agente <span class="pill agente">bchive-plan</span>. Termina com a spec revisada por um revisor isolado, pronta para você aprovar.</p>
+  <h2>7.1 Chamar o plano</h2>
+  <table>
+    <thead><tr><th style="width:50%">Comando</th><th>Quando</th></tr></thead>
+    <tr><td><code>/bch-plan .bchive/briefings/DEMO-1-limite/briefing.md</code></td><td>Plano novo a partir do briefing</td></tr>
+    <tr><td><code>/bch-plan … rigor: lite</code></td><td>Mantém Lite mesmo com gatilho de Full (o gatilho vai para <code>## Divergências</code>)</td></tr>
+    <tr><td><code>/bch-plan replanejar: DEMO-1-limite-de-parcelas</code></td><td>Corrige depois de uma reprovação ou quando a spec mudou</td></tr>
+  </table>
+  <p>O plano lê o briefing, o mapa, as specs e decisões vigentes, o perfil e as lições das pastas. Pode perguntar:</p>
+  <ul class="lista">
+    <li><strong>Rigor:</strong> se encontrar gatilho de Full (contrato entre camadas, irreversível, regulatório, mais de um repositório, decisão durável), pergunta em uma linha antes.</li>
+    <li><strong>Executores:</strong> para cada fatia, propõe o implementador do Hive ou um agente da stack instalado. Só usa um agente da stack com o seu sim.</li>
+  </ul>
+  <h2>7.2 O que ele escreve</h2>
+  <p>Em <code>.bchive/changes/DEMO-1-limite-de-parcelas/</code>:</p>
+<pre class="code"># Limite de parcelas na renegociação                       proposta.md
+Ticket: DEMO-1
+Branch: feature/DEMO-1-limite-de-parcelas
+Base:   main
+Rigor:  Lite
+## Intenção
+A renegociação não envia acordo com mais de 12 parcelas.
+## Escopo
+Dentro: validação na tela de confirmação. Fora: acordos existentes.
+## Restrições
+- O contrato da API de efetivação não muda.
+## Critérios de aceite
+1. MUST recusar mais de 12 parcelas. Dado 13 parcelas, quando confirmar,
+   então vê "Máximo de 12 parcelas" e nada é enviado.</pre>
+<pre class="code"># 01. Recusar acima de 12 parcelas                         tarefas/01-recusar-acima-de-12.md
+Demonstra: com 13 parcelas a tela mostra "Máximo de 12 parcelas" e não envia.
+Bloqueado por: nenhum
+Toca: src/app/renegociacao/
+Executor: bchive-implementador
+## Ponteiros
+- proposta.md, critério 1
+- [ ] 1.1 Validar o limite em `src/app/renegociacao/limite.ts`
+- [ ] 1.2 Teste do limite em `src/app/renegociacao/limite.spec.ts`</pre>
+  <p>Também <code>deltas.md</code> (o que muda nas specs) e, no Full, <code>design.md</code>. Leia a proposta e as fatias: é o que você vai aprovar.</p>
+  <h2>7.3 Os portões mecânicos</h2>
+<pre class="term">$ bchive validar DEMO-1-limite-de-parcelas
+DEMO-1-limite-de-parcelas: ok
+1 mudança(s), 0 erro(s).
+
+$ bchive fatias DEMO-1-limite-de-parcelas
+| #  | Fatia                        | Bloqueado por | Toca                  | Executor             | Estado   |
+| 01 | Recusar acima de 12 parcelas | nenhum        | src/app/renegociacao/ | bchive-implementador | pendente |
+| 02 | Verificação                  | todos         | Escopo: renegociacao  | bchive-implementador | pendente |
+frontier: 01 (bchive-implementador)
+padrão: a próxima sessão executa 01 e para para o commit.</pre>
+  <p><code>bchive fatias &lt;id&gt; --json</code> dá o mesmo em JSON; <code>--todo</code>, a lista que aparece no chat.</p>
+  <h2>7.4 Revisão da spec, no mesmo chat</h2>
+  <p>No fim do plano, o agente gera o pacote de revisão por script e chama um peixinho novo, sem a conversa. O revisor recebe só isto:</p>
+<pre class="code">Review package: .bchive/changes/DEMO-1-limite-de-parcelas/pacotes/design-b9e68b4.md.
+Read that file and only the files it lists. Answer only in the format it asks for.</pre>
+  <p>Um veredito por estágio: dois no Lite, cinco no Full. Para rodar de novo: <code>/bch-review spec DEMO-1-limite-de-parcelas</code>.</p>
+  <table>
+    <thead><tr><th style="width:30%">Veredito</th><th>O que fazer</th></tr></thead>
+    <tr><td>Todos <strong>APROVADO</strong></td><td>Aprove a spec (capítulo 8).</td></tr>
+    <tr><td><strong>REPROVADO</strong> com <code>[bloqueante]</code></td><td><code>/bch-plan replanejar: &lt;id&gt;</code>. Na rodada seguinte roda só o estágio que reprovou.</td></tr>
+    <tr><td><code>[importante]</code>, <code>[sugestão]</code></td><td>Seus: aceitar, anotar ou ignorar. Não reprovam.</td></tr>
+    <tr><td>Duas reprovações seguidas</td><td>O script não gera a terceira. Decisão sua (capítulo 14).</td></tr>
+  </table>
+</section>
+
+<!-- 8 -->
+<section class="cap">
+  <h1><span class="n">8</span>Aprovar a spec <span class="pill portao">Portão</span></h1>
+  <p class="lede">No seu Git Bash. É a sua assinatura de que a proposta e as fatias estão certas.</p>
+<pre class="code">$ bchive aprovar-spec DEMO-1-limite-de-parcelas --por "Maria Souza"</pre>
+  <p>Com uma reprovação que se decidiu não corrigir:</p>
+<pre class="code">$ bchive aprovar-spec DEMO-1-limite-de-parcelas --por "Maria Souza" --apesar "limite vem do produto, não da API"</pre>
+  <ul class="lista">
+    <li>Nome e motivo copiados do modelo do comando (<code>&lt;seu nome&gt;</code>) são recusados.</li>
+    <li>Quem aprova é o dev ou o tech lead, conforme o combinado do time.</li>
+    <li>O agente não consegue rodar: o hook nega.</li>
+  </ul>
+</section>
+
+<!-- 9 -->
+<section class="cap">
+  <h1><span class="n">9</span>Implementar fatia a fatia</h1>
+  <p class="lede">Chat novo, agente <span class="pill agente">bchive-implement</span>. Uma fatia por sessão; você revisa e commita entre uma e outra.</p>
+  <h2>9.1 Chamar</h2>
+  <table>
+    <thead><tr><th style="width:52%">Comando</th><th>O que faz</th></tr></thead>
+    <tr><td><code>/bch-implement DEMO-1-limite-de-parcelas</code></td><td>A próxima fatia, e para para o commit (padrão)</td></tr>
+    <tr><td><code>/bch-implement DEMO-1-limite-de-parcelas 2 fatias</code></td><td>Duas seguidas na mesma sessão</td></tr>
+    <tr><td><code>/bch-implement DEMO-1-limite-de-parcelas paralelo</code></td><td>Só as que o grafo diz que "podem rodar juntas"; se nenhuma, faz uma</td></tr>
+  </table>
+  <h2>9.2 O que acontece numa sessão</h2>
+  <ol class="passos">
+    <li>O coordenador marca as fatias da sessão (<code>bchive reivindicar &lt;id&gt; &lt;NN&gt;</code>) e as põe na lista de tarefas do chat.</li>
+    <li>Entrega a fatia ao executor (o implementador do Hive ou o agente da stack), num subagente com contexto limpo, que lê só a fatia e os ponteiros.</li>
+    <li>Roda a verificação do time só no que mudou: <code>node .bchive/bin/verificar.mjs &lt;id&gt;</code>. BLOQUEANTE volta para o executor; PRÉ-EXISTENTE só é contado.</li>
+    <li>Confere se nada saiu do <code>Toca:</code> (<code>bchive conferir-toca &lt;id&gt;</code>). Arquivo fora vira cartão de decisão para você.</li>
+    <li>Para e mostra o diff e a mensagem de commit.</li>
+  </ol>
+  <h2>9.3 Seu commit</h2>
+  <p>Revise o diff. Depois cole o bloco sugerido no Git Bash. O heredoc com <code>'EOF'</code> preserva aspas, crases e <code>$</code> do texto:</p>
+<pre class="code">$ git add src/app/renegociacao/limite.ts src/app/renegociacao/limite.spec.ts
+$ git commit -F - &lt;&lt;'EOF'
+feat(renegociacao): recusa acordo acima de 12 parcelas (DEMO-1)
+
+Fatia 01: a confirmação mostra "Máximo de 12 parcelas" e não envia.
+EOF</pre>
+  <p>Ainda há código fora de commit? A fase seguinte acusa <code>NÃO COMMITADO</code>. Para ver o quê:</p>
+<pre class="code">$ bchive arvore</pre>
+  <p>Personalização local em <code>.github/</code>, <code>.vscode/</code> ou <code>AGENTS.md</code> fora do Git não conta.</p>
+  <h2>9.4 Próxima fatia</h2>
+  <p>Num chat novo (ou no mesmo, se o "Próximo passo" disser), repita <code>/bch-implement &lt;id&gt;</code>. Depois do commit da última fatia, a revisão de código roda no mesmo chat.</p>
+  <div class="callout"><b class="t">Linha de base antes do primeiro commit</b><p>Se a verificação usa <code>classificacao: baseline</code>, a linha de base é gravada antes do primeiro commit (<code>verificar.mjs baseline &lt;id&gt;</code>, o agente roda). É ela que separa o que você introduziu do que já existia.</p></div>
+</section>
+
+<!-- 10 -->
+<section class="cap">
+  <h1><span class="n">10</span>Revisão de código</h1>
+  <p class="lede">No mesmo chat do <span class="pill agente">bchive-implement</span>, depois do commit da última fatia. Roda sozinha.</p>
+  <table>
+    <thead><tr><th style="width:46%">Comando</th><th>Quando</th></tr></thead>
+    <tr><td><code>/bch-review DEMO-1-limite-de-parcelas</code></td><td>Repetir a revisão de código</td></tr>
+    <tr><td><code>/bch-review estrito DEMO-1-limite-de-parcelas</code></td><td>Revisor num processo separado do Copilot CLI (experimental): isola por completo de instruções pessoais</td></tr>
+  </table>
+  <p>Três peixinhos novos, no mesmo turno, recebem o diff, a verificação e o raio de impacto do mapa:</p>
+  <table>
+    <thead><tr><th style="width:16%">Eixo</th><th style="width:30%">Pergunta</th><th>Bloqueia por</th></tr></thead>
+    <tr><td class="k">spec</td><td>Fez o combinado?</td><td>Critério de aceite não atendido</td></tr>
+    <tr><td class="k">padroes</td><td>Segue o time?</td><td>Só regra declarada: <code>padroes.md</code>, <code>instrucoes.doTime</code>, lição do tipo regra</td></tr>
+    <tr><td class="k">plantao</td><td>Tem bug, risco ou carga?</td><td>Defeito introduzido pelo diff</td></tr>
+  </table>
+  <p>Fecha com três <strong>APROVADO</strong> no HEAD. Reprovou? O achado vira fatia nova pelo plano: <code>/bch-plan replanejar: &lt;id&gt;</code> (chat novo, <code>bchive-plan</code>), citando o veredito. A implementação nunca inventa tarefa. Achado PRÉ-EXISTENTE não vira fatia: é outra mudança.</p>
+</section>
+
+<!-- 11 -->
+<section class="cap">
+  <h1><span class="n">11</span>Archive e PR</h1>
+  <p class="lede">Chat novo, agente <span class="pill agente">bchive-archive</span>.</p>
+<pre class="code">/bch-archive DEMO-1-limite-de-parcelas</pre>
+  <ol class="passos">
+    <li>Confere as precondições (<code>bchive arquivar &lt;id&gt; --conferir</code>): três APROVADO no HEAD, nada fora de commit.</li>
+    <li>Aplica os deltas nas specs e registra as decisões duráveis.</li>
+    <li>Escreve o <code>resumo.md</code>: descrição da PR, Como testar, Risco do merge e Pontos para o revisor humano (inclui todo aceite com <code>--apesar</code>).</li>
+    <li>Move a mudança para <code>.bchive/changes/archive/AAAA-MM-DD-DEMO-1-limite-de-parcelas/</code>.</li>
+  </ol>
+  <h2>Abra a PR (você)</h2>
+<pre class="code">$ git push -u origin feature/DEMO-1-limite-de-parcelas</pre>
+  <p>Abra a PR no GitHub e cole o <code>resumo.md</code> como descrição. Ponha o QA e o tech lead como revisores.</p>
+  <div class="callout"><b class="t">Sua vez</b><p>O "Próximo passo" agora aponta para o QA.</p></div>
+</section>
+
+<!-- 12 -->
+<section class="cap">
+  <h1><span class="n">12</span>QA <span class="pill portao">Portão</span></h1>
+  <p class="lede">Quem testou declara o resultado. Sem esse OK, a mudança não fecha.</p>
+  <ol class="passos">
+    <li>O QA testa pelo <strong>Como testar</strong> da PR, no ambiente combinado.</li>
+    <li>Com o resultado, quem testou roda no próprio terminal:
+<pre class="code">$ bchive qa-ok .bchive/changes/archive/2026-12-16-DEMO-1-limite-de-parcelas \
+    --por "João QA" --ambiente "HML" --resultado "13 parcelas recusadas com a mensagem; 12 aceitas"</pre>
+      Pode usar o id no lugar da pasta.</li>
+    <li>QA sem o repositório: escreve o OK na task ou na PR; o dev roda o comando com o nome do QA em <code>--por</code>. O Hive registra a declaração e não confere identidade.</li>
+  </ol>
+  <p>A declaração basta: sem print, vídeo ou link. O <code>QA.md</code> é o único arquivo que entra numa pasta arquivada.</p>
+  <div class="callout"><b class="t">QA achou erro?</b><p>Não reabra. Veja o capítulo 14: mudança nova e pequena, mesma branch e PR; um único <code>qa-ok</code> cobre as duas.</p></div>
+</section>
+
+<!-- 13 -->
+<section class="cap">
+  <h1><span class="n">13</span>Fechar: registro, notas para o Vault e lições</h1>
+  <p class="lede">Chat novo, agente <span class="pill agente">bchive-archive</span>. É o último passo antes do merge.</p>
+<pre class="code">/bch-fechar .bchive/changes/archive/2026-12-16-DEMO-1-limite-de-parcelas 482</pre>
+  <p>(O segundo argumento é o número da PR.) O fechar faz três coisas:</p>
+  <table>
+    <thead><tr><th style="width:22%">Produz</th><th style="width:36%">Onde</th><th>Para quê</th></tr></thead>
+    <tr><td class="k">Registro da mudança</td><td><code>conhecimento/2026-12-16-DEMO-1.md</code> (<code>bchive conhecimento &lt;id&gt; --pr 482</code>)</td><td>PR, QA e uso. Fica no produto, nunca vai ao Vault.</td></tr>
+    <tr><td class="k">Notas para o Vault</td><td><code>conhecimento/notas/&lt;tema&gt;/&lt;nota&gt;.md</code></td><td>Uma por regra de negócio criada ou alterada, decisão durável ou comportamento que o negócio perguntaria. Validadas com <code>bchive notas &lt;pasta&gt; &lt;notas…&gt;</code>.</td></tr>
+    <tr><td class="k">Propostas de lição</td><td><code>P-1</code>, <code>P-2</code> …</td><td>Até três, dos sinais da mudança. Uma pessoa aprova (capítulo 16).</td></tr>
+  </table>
+  <p>Cada nota: frontmatter OKF (<code>type</code>, <code>title</code>, <code>description</code>, <code>tags</code>, <code>sources</code> com <code>arquivo#Lx-Ly</code>), texto em português, cada parágrafo com nota de rodapé para a linha do código, nenhum trecho de código, e <code>## Perguntas em aberto</code>. O status é rascunho: só uma pessoa confirma.</p>
+  <h2>Commit final e merge (você)</h2>
+  <p>O fechar sugere o commit listando cada arquivo pelo caminho (nunca a pasta de notas inteira, que pegaria notas de outra mudança):</p>
+<pre class="code">$ git add conhecimento/2026-12-16-DEMO-1.md conhecimento/notas/renegociacao/limite-de-parcelas.md
+$ git commit -F - &lt;&lt;'EOF'
+docs(conhecimento): registro do DEMO-1
+EOF
+$ git push</pre>
+  <p>Aprovada a PR, faça o merge pelo processo do time. Pronto: a mudança está entregue, testada e registrada.</p>
+  <div class="callout"><b class="t">E as notas chegam ao Vault como?</b><p>Pelo fluxo do Vault com escopo <code>conhecimento/notas</code>: <code>/bch-vault-plan conhecimento/notas</code> (capítulo 15).</p></div>
+</section>
+
+<!-- 14 -->
+<section class="cap">
+  <h1><span class="n">14</span>Desvios, com o comando de cada um</h1>
+  <p class="lede">Nenhum desvio exige improviso.</p>
+  <table>
+    <thead><tr><th style="width:26%">Situação</th><th>Comando</th></tr></thead>
+    <tr><td class="k">Revisão da spec reprovou</td><td>Chat novo, <code>bchive-plan</code>: <code>/bch-plan replanejar: &lt;id&gt;</code></td></tr>
+    <tr><td class="k">Revisão de código reprovou</td><td>Chat novo, <code>bchive-plan</code>: <code>/bch-plan replanejar: &lt;id&gt;</code> (o achado vira fatia); depois <code>/bch-implement</code></td></tr>
+    <tr><td class="k">Duas reprovações seguidas na spec <span class="pill portao">Portão</span></td><td><code>bchive aprovar-spec &lt;id&gt; --por "Nome" --apesar "motivo"</code></td></tr>
+    <tr><td class="k">Duas reprovações seguidas num eixo <span class="pill portao">Portão</span></td><td><code>bchive aceitar-revisao &lt;id&gt; --por "Nome" --apesar "motivo"</code> (o motivo vai para a PR)</td></tr>
+    <tr><td class="k">Quer mais uma rodada <span class="pill portao">Portão</span></td><td><code>bchive rodada-extra &lt;id&gt; &lt;estágio ou eixo&gt; --por "Nome"</code> (vale uma vez)</td></tr>
+    <tr><td class="k">Mudança grande demais</td><td>Partir: descarte e abra duas mudanças com o mesmo ticket</td></tr>
+    <tr><td class="k">Execução saiu do Toca:</td><td>No cartão de decisão: commitar junto, separar com <code>git add -p</code> ou replanejar. <code>bchive conferir-toca &lt;id&gt; --liberar</code> aceita o que foi decidido</td></tr>
+    <tr><td class="k">Spec mudou na implementação</td><td>A implementação para e avisa. <code>/bch-plan replanejar: &lt;id&gt;</code>; o rigor sobe; nova revisão da spec e nova aprovação</td></tr>
+    <tr><td class="k">QA achou erro depois do archive</td><td><code>/bch-start</code> com o erro → mudança nova e pequena na mesma branch e PR → fluxo dela → um <code>qa-ok</code> cobre as duas pastas → <code>/bch-fechar</code> em cada uma</td></tr>
+    <tr><td class="k">Desistiu <span class="pill portao">Portão</span></td><td><code>bchive descartar &lt;id&gt;</code> (prévia) → <code>bchive descartar &lt;id&gt; --aplicar</code>. <code>--com-briefing</code> apaga também o briefing. Git fica com você</td></tr>
+    <tr><td class="k">Precisa de outro repositório</td><td>Abra a pasta da squad (capítulo 2.6): o discovery salva um briefing por repositório, mesmo ticket, contrato combinado. Uma mudança por repositório, produtor (BFF) primeiro, cada plano na pasta do seu repositório; uma PR por repositório; <code>qa-ok</code> em cada um</td></tr>
+    <tr><td class="k">Retomar uma branch que já tem trabalho</td><td>O plano usa <code>bchive ponto-de-partida &lt;base&gt;</code> para sugerir o início e mostrar o que já existe</td></tr>
+  </table>
+  <h2>Quando é Full</h2>
+  <p>Lite é o padrão. Full exige <code>design.md</code> e cinco estágios de revisão, e só vale com um destes gatilhos declarado em <code>Gatilho:</code>: mudança de contrato entre camadas; operação irreversível ou migração de dados; requisito regulatório ou de segurança; mais de um repositório; decisão durável; substituição de decisão vigente. Usar um campo que o contrato já expõe não é mudança de contrato.</p>
+</section>
+
+<!-- 15 -->
+<section class="cap">
+  <h1><span class="n">15</span>Vault: do código para a base da tribo</h1>
+  <p class="lede">Agente <span class="pill agente">bchive-vault</span>, chat novo. Para documentar um módulo que só existe no código, ou levar as notas do fechamento ao Vault.</p>
+  <table>
+    <thead><tr><th style="width:44%">Comando</th><th>Para quê</th></tr></thead>
+    <tr><td><code>okf estado [&lt;extração&gt;]</code></td><td>Em que passo está cada extração</td></tr>
+    <tr><td><code>okf checar-vault &lt;clone&gt;</code> · <code>/bch-vault-publish checar &lt;clone&gt;</code></td><td>Valida o clone do Vault como ele está</td></tr>
+  </table>
+  <p>A saída da validação é a mesma em todo lugar: por arquivo, com a linha, a regra no fim, o resultado e o próximo passo. Se o validador do reusable-ai faltar ou quebrar (não reprovar: quebrar), o Hive usa a cópia interna das regras e avisa.</p>
+  <div class="callout"><b class="t">Nunca numa nota</b><p>Código, dado pessoal, segredo, credencial, URL interna sensível, nome de cliente ou do QA.</p></div>
+  <ol class="passos">
+    <li><strong>Plano.</strong> <code>/bch-vault-plan src/app/renegociacao squad: recuperacao</code> (ou <code>conhecimento/notas</code>, para as notas do fechamento). Opcional: <code>id: &lt;extração&gt;</code>. O script faz o inventário e o agente propõe as notas em fatias que cabem num teto de tokens.
+<pre class="code">$ okf inventario &lt;extração&gt; --escopo src/app/renegociacao [--teto &lt;tokens&gt;] [--recomecar]
+$ okf plano &lt;extração&gt;        # confere o plano.json escrito pelo agente</pre></li>
+    <li><strong>Aprovar o plano</strong> <span class="pill portao">Portão</span>. Nenhuma nota é escrita antes:
+<pre class="code">$ okf aprovar-plano &lt;extração&gt; --por &lt;login&gt;</pre></li>
+    <li><strong>Extração.</strong> <code>/bch-vault-extract &lt;extração&gt;</code> (ou <code>&lt;extração&gt; 2 fatias</code>). Um extrator novo por fatia escreve os rascunhos, uma fonte por afirmação, nenhum código. Um revisor isolado confere cada nota contra as linhas citadas. Por baixo: <code>okf pacote</code>, <code>okf concluir</code>, <code>okf revisao</code>, <code>okf checar</code>.</li>
+    <li><strong>Publicação.</strong> <code>/bch-vault-publish &lt;extração&gt; vault: &lt;pasta do clone&gt;</code>. Valida com o validador do reusable-ai (o mesmo do CI do Vault) e com as regras do Hive, e grava no clone com índices e log.
+<pre class="code">$ okf publicar &lt;extração&gt; --vault &lt;clone&gt;</pre></li>
+    <li><strong>PR no Vault (você).</strong> Commit e PR no repositório do Vault.</li>
+    <li><strong>Confirmação por papel</strong> <span class="pill portao">Portão</span>. PO ou PM para regra de negócio, comportamento e decisão; tech lead para arquitetura, padrões e dependências:
+<pre class="code">$ okf confirmar &lt;clone&gt;/vault/&lt;caminho&gt;.md --por &lt;login&gt;</pre>
+      Também pelo chat: <code>/bch-vault-publish confirmar &lt;nota&gt;</code>.</li>
+  </ol>
+</section>
+
+<!-- 16 -->
+<section class="cap">
+  <h1><span class="n">16</span>Lições do time</h1>
+  <p class="lede">O que o uso ensina vira regra do time, com dono e prazo.</p>
+  <table>
+    <thead><tr><th style="width:52%">Comando</th><th>O que faz</th></tr></thead>
+    <tr><td><code>/bch-lembrar &lt;o que lembrar&gt;</code></td><td>Propõe uma lição pelo chat (qualquer agente com terminal)</td></tr>
+    <tr><td><code>bchive licoes propor --titulo "…" --texto "…" --porque "…" --tipo regra|processo|termo --escopo "src/app/**" [--origem &lt;id&gt;]</code></td><td>Propõe pelo terminal</td></tr>
+    <tr><td><code>bchive licoes propostas</code></td><td>Propostas abertas</td></tr>
+    <tr><td><code>bchive licoes aprovar P-1 --por "Nome"</code> <span class="pill portao">Portão</span></td><td>Grava em <code>conhecimento/licoes/</code>, versionada, com data de revisão</td></tr>
+    <tr><td><code>bchive licoes rejeitar P-1</code></td><td>Descarta a proposta</td></tr>
+    <tr><td><code>bchive licoes para src/app/renegociacao</code></td><td>Lições que valem para esses caminhos</td></tr>
+    <tr><td><code>bchive licoes sinais [&lt;id&gt;]</code></td><td>O que o uso mostrou e pode virar lição</td></tr>
+    <tr><td><code>bchive licoes listar</code> · <code>revisar</code></td><td>Todas; vencidas ou com escopo morto</td></tr>
+  </table>
+  <p>Exemplo:</p>
+<pre class="code">$ bchive licoes propor --titulo "Valor monetário sempre em centavos" \
+    --texto "Use inteiros em centavos em cálculo de parcela" --porque "QA achou arredondamento no DEMO-1" \
+    --tipo regra --escopo "src/app/renegociacao/**" --origem DEMO-1-limite-de-parcelas
+$ bchive licoes aprovar P-1 --por "Tech Lead"
+$ git add conhecimento/licoes/ &amp;&amp; git commit -F - &lt;&lt;'EOF'
+docs(licoes): valor monetário em centavos
+EOF</pre>
+  <p>Lição do tipo <code>regra</code> passa a valer na revisão de padrões. Preferência pessoal não é lição: fica nas suas instruções ou no Copilot Memory.</p>
+</section>
+
+<!-- 17 -->
+<section class="cap">
+  <h1><span class="n">17</span>Agentes da squad como executores</h1>
+  <p class="lede">O Hive planeja, revisa e fecha; a fatia pode ir para o agente que o time já usa.</p>
+  <table>
+    <thead><tr><th style="width:54%">Comando</th><th>O que faz</th></tr></thead>
+    <tr><td><code>/bch-agentes</code> · <code>bchive agentes [--json]</code></td><td>Lista os agentes da máquina que podem ser subagente e executor, e por que os outros não</td></tr>
+    <tr><td><code>/bch-agentes corrigir &lt;nome&gt;</code> · <code>bchive agentes corrigir &lt;nome|--todos&gt;</code></td><td>Prévia da correção dos seus agentes que não aparecem como subagente</td></tr>
+    <tr><td><code>bchive agentes corrigir &lt;nome&gt; --aplicar</code></td><td>Grava, com cópia. Só em agentes seus, nunca nos de outro plugin</td></tr>
+    <tr><td><code>/bch-agentes novo &lt;nome&gt; &lt;stack e camada&gt;</code> · <code>bchive agentes novo spring-dev --stack "Java 21 / Spring Boot BFF" [--usuario]</code></td><td>Cria do molde; <code>--usuario</code> grava em <code>~/.copilot/agents/</code></td></tr>
+    <tr><td><code>bchive executores</code></td><td>Registrados e descobertos</td></tr>
+    <tr><td><code>bchive executores conferir [nome]</code></td><td>Prontos para executar fatia?</td></tr>
+    <tr><td><code>bchive executores registrar --de &lt;arquivo&gt;</code></td><td>Registra os descobertos (o plano usa)</td></tr>
+  </table>
+  <h2>Checklist de um agente executor</h2>
+  <ul class="lista">
+    <li>Num plugin, em <code>~/.copilot/agents/</code> ou em <code>.github/agents/</code>.</li>
+    <li><code>disable-model-invocation: false</code> (ou sem a chave).</li>
+    <li><code>description</code> com a stack e a camada; <code>tools</code> com leitura, edição e terminal.</li>
+    <li>Sem <code>agents</code>, <code>handoffs</code> ou <code>argument-hint</code> no frontmatter.</li>
+    <li>No corpo, o bloco "When called with a slice file":</li>
+  </ul>
+<pre class="code">---
+name: spring-dev
+description: "Implementa BFF em Java 21 / Spring Boot com testes JUnit"
+tools: ["read", "search", "edit", "execute"]
+---
+## When called with a slice file
+If the message points to a slice file (`.bchive/changes/&lt;id&gt;/tarefas/NN-*.md`),
+read it and only the files in its `## Ponteiros`. Change only the paths in `Toca:`.
+Run the tests of what you changed. Do not commit, push or create branches,
+and do not edit anything in `.bchive/`. End with: files changed; whether the
+`Demonstra:` behavior happens; what you could not do or verify.</pre>
+  <p>Para o time inteiro receber a proposta do mesmo agente, registre em <code>.bchive/executores.json</code>.</p>
+  <p>Legado (COBOL, JCL, PL/I, Natural, RPG): a fatia vai para o agente da squad, a verificação roda os comandos do time e a busca cai para texto, porque o mapa não lê esses arquivos.</p>
+</section>
+
+<!-- 18 -->
+<section class="cap">
+  <h1><span class="n">18</span>Mapa do projeto</h1>
+  <p class="lede">Onde fica, quem chama, o que quebra, sem varrer o repositório.</p>
+  <table>
+    <thead><tr><th style="width:54%">Comando</th><th>O que faz</th></tr></thead>
+    <tr><td><code>/bch-mapa query "parcelas renegociacao"</code> · <code>bchivemap query "…"</code></td><td>Nós que casam com o texto e os vizinhos</td></tr>
+    <tr><td><code>/bch-mapa explain LimiteService</code> · <code>bchivemap explain &lt;termo&gt;</code></td><td>Onde está, o que usa, quem usa</td></tr>
+    <tr><td><code>/bch-mapa affected &lt;arquivos&gt;</code> · <code>bchivemap affected …</code></td><td>Raio de impacto</td></tr>
+    <tr><td><code>/bch-mapa path A B</code> · <code>bchivemap path &lt;A&gt; &lt;B&gt;</code></td><td>Caminho mais curto entre dois nós</td></tr>
+    <tr><td><code>/bch-mapa resumo</code> · <code>bchivemap resumo</code></td><td>O que existe, por pasta</td></tr>
+    <tr><td><code>/bch-mapa status</code> · <code>bchivemap status</code></td><td>Cobertura, idade e origem do grafo</td></tr>
+    <tr><td><code>bchivemap build</code> · <code>atualizar [arquivos]</code></td><td>Reconstrói tudo; ou só o que mudou</td></tr>
+    <tr><td><code>bchivemap git-hooks [--remover]</code></td><td>Hooks locais do Git do mapa (post-checkout, post-merge, post-commit): opcionais. Liga pelo init com <code>--git-hooks</code>; tira com <code>bchive doctor --remover-git-hooks</code></td></tr>
+  </table>
+  <p>Todas aceitam <code>--budget N</code> (caracteres de saída). O mapa se atualiza antes de cada consulta. Lê TS/JS, Java, Kotlin, C#, Python e Go; rotas Angular, Native Federation, endpoints Spring e OpenAPI. O compilador TypeScript só é usado se vier com o plugin, nunca do projeto aberto. Se existir <code>graphify-out/graph.json</code>, usa ele.</p>
+  <h2>Na pasta da squad</h2>
+  <p>Da pasta com vários repositórios, <code>query</code>, <code>explain</code>, <code>resumo</code> e <code>status</code> perguntam a cada repositório preparado e respondem com o nome dele, com o orçamento dividido entre eles. <code>affected</code>, <code>path</code> e <code>build</code> rodam dentro de um repositório.</p>
+<pre class="term">## bff
+# mapa: 2 nós, 1 arestas, 0 endpoint(s), 0 arquivo(s) com ligação ambígua
+src: x
+
+## front
+# mapa: 2 nós, 1 arestas, 0 endpoint(s), 0 arquivo(s) com ligação ambígua
+src: x</pre>
+</section>
+
+<!-- 19 -->
+<section class="cap">
+  <h1><span class="n">19</span>Uso e métricas</h1>
+  <p class="lede">Só contagens, tempo e tokens. Nunca prompt, resposta, código ou dinheiro. Tudo em <code>~/.bchive/uso/</code>, na sua máquina.</p>
+  <table>
+    <thead><tr><th style="width:54%">Comando</th><th>O que faz</th></tr></thead>
+    <tr><td><code>/bch-uso</code></td><td>Relatório no chat (aceita as mesmas opções abaixo)</td></tr>
+    <tr><td><code>uso relatorio [--de AAAA-MM-DD] [--ate AAAA-MM-DD] [--json] [--saida &lt;arquivo&gt;]</code></td><td>Adoção, fluxo das mudanças, esforço, agentes, tokens, atrito</td></tr>
+    <tr><td><code>uso painel [--de …] [--ate …] [--saida painel.html] [--de-arquivo &lt;json&gt;]</code></td><td>O mesmo num HTML local, sem rede</td></tr>
+    <tr><td><code>uso resumo &lt;id|pasta&gt;</code></td><td>Seção "Uso" do resumo e do registro</td></tr>
+    <tr><td><code>uso exportar [--de …] [--ate …]</code></td><td>JSON agregado do período</td></tr>
+    <tr><td><code>uso importar [--refazer]</code></td><td>Lê a telemetria nova (tokens por chamada)</td></tr>
+    <tr><td><code>uso selar</code> · <code>uso verificar-selos</code></td><td>Sela os dias fechados; confere se algum foi alterado</td></tr>
+  </table>
+  <p>Começo real do relatório:</p>
+<pre class="term"># Uso do b.IA Credit Hive · 2026-12-01 a 2026-12-16
+0 sessões em 0 dia(s) · - com o fluxo · 0,0 h ativas · 0 mudança(s) com atividade, 0 arquivada(s), 0 fechada(s)
+Só contagens, tempo e tokens desta máquina: nenhum prompt, resposta, código ou valor em dinheiro.
+## 1. Adoção (sessões de chat)
+## 2. Fluxo das mudanças (marcos do núcleo)
+Nenhum marco no período (os marcos começam a ser gravados nesta versão do plugin).
+## 3. Esforço …</pre>
+  <h2>Ligar os tokens</h2>
+  <ul class="lista">
+    <li><strong>GitHub Copilot app:</strong> crie a variável de usuário <code>COPILOT_OTEL_FILE_EXPORTER_PATH</code> apontando para um arquivo; depois de usar, <code>uso importar</code>. Se o <code>settings.json</code> do VS Code tiver <code>github.copilot.chat.otel.outfile</code>, os dois apontam para o mesmo arquivo.</li>
+    <li><strong>VS Code:</strong> depende da TI ligar a telemetria do harness Copilot por configuração gerenciada. Sem isso, os tokens saem como "não atribuído"; o resto funciona.</li>
+  </ul>
+  <p>Tirar um repositório do relatório: <code>"uso": { "coletar": false }</code> no <code>bchive.json</code>. Pausas maiores que <code>uso.inativoMin</code> (5 min) não contam como tempo ativo.</p>
+</section>
+
+<!-- 20 -->
+<section class="cap">
+  <h1><span class="n">20</span>Auditoria e outros utilitários</h1>
+  <table>
+    <thead><tr><th style="width:40%">Comando</th><th>O que faz</th></tr></thead>
+    <tr><td><code>/bch-squad-audit</code> (agente <code>bchive</code>)</td><td>Custo em tokens da sua personalização do Copilot (repositório, usuário e plugins), verbosidade, termos vagos, conflitos, riscos em hooks e agentes, lições vencidas. Relatório com Antes / Depois em <code>.bchive/estado/auditoria/&lt;data&gt;/relatorio.md</code>. Só lê.</td></tr>
+    <tr><td><code>/bch-squad-audit --so-repositorio</code></td><td>Só o que está no repositório</td></tr>
+    <tr><td><code>bchive squad-audit [--usuario] [--json]</code></td><td>A parte mecânica, pelo terminal</td></tr>
+    <tr><td><code>bchive hash &lt;caminho…&gt;</code></td><td><code>git hash-object</code> sem gravar</td></tr>
+    <tr><td><code>bchive estrito &lt;id&gt; &lt;alvo&gt;</code></td><td>Revisor num processo separado do Copilot CLI (experimental)</td></tr>
+    <tr><td><code>eval-revisor.mjs montar &lt;pasta-nova&gt;</code> · <code>pontuar &lt;pasta&gt;</code></td><td>Para quem mantém os agentes: mede a revisão de código contra bugs plantados, antes e depois de mexer nos revisores</td></tr>
+  </table>
+  <div class="callout novo"><b class="t">Saiu nesta versão</b><p>O comando de migração de specs de outro harness (<code>/bch-adotar</code> e <code>bchive adotar</code>) foi removido. Os eventos de uso antigos desse comando continuam contando no fluxo.</p></div>
+  <h2>Remover</h2>
+  <ul class="lista">
+    <li><strong>De um repositório:</strong> se ligou os hooks do Git do mapa (só com <code>--git-hooks</code> no init), rode antes <code>bchive doctor --remover-git-hooks</code> (tira só os blocos do mapa; o resto de cada hook fica). Depois apague <code>.bchive/</code> e o bloco <code># &gt;&gt;&gt; bchive</code> do <code>.git/info/exclude</code>. O que foi para <code>conhecimento/</code> fica.</li>
+    <li><strong>Da pasta da squad:</strong> apague o <code>.bchive/</code> dela (só dados) e faça o mesmo em cada repositório.</li>
+    <li><strong>Da máquina:</strong> remova o plugin na lista de plugins do Copilot. Apague <code>~/.bchive/uso/</code> se não quiser guardar o uso; <code>~/.bchive/confianca/</code> guarda o registro das pastas preparadas.</li>
+  </ul>
+</section>
+
+<!-- 21 -->
+<section class="cap">
+  <h1><span class="n">21</span>Solução de problemas</h1>
+  <p class="lede">Primeiro passo, sempre: <code>/bch-doctor</code> (ou <code>bchive doctor</code>). Siga o bloco Como resolver e mande o bloco "Para o suporte" ao time.</p>
+  <h2>Erro literal</h2>
+  <p>Todo script que falha termina com o mesmo bloco. Exemplo real, rodando fora da raiz:</p>
+<pre class="term"><span class="no">ERRO bchive aprovar-spec: .bchive/ não existe aqui. Rode da raiz do repositório onde o b.IA Credit Hive foi instalado.</span>
+motivo: uso errado do comando ou pré-condição que falta
+o que fazer: confira o comando, os argumentos e a pré-condição acima e rode de novo
+código: 2</pre>
+  <table>
+    <thead><tr><th style="width:14%">Código</th><th>Significa</th></tr></thead>
+    <tr><td class="k">0</td><td>Ok.</td></tr>
+    <tr><td class="k">1</td><td>Condição do fluxo não atendida. Em algumas fases é o resultado esperado (verificação que reprova, <code>validar</code> com erro, teto de rodadas) e o agente segue o passo previsto.</td></tr>
+    <tr><td class="k">2</td><td>Uso errado ou pré-condição: corrija o comando, o agente selecionado ou o que falta.</td></tr>
+    <tr><td class="k">3</td><td>Falha interna do Hive: mande o bloco ao time, sem editar.</td></tr>
+  </table>
+  <h2>Sintomas comuns</h2>
+  <table>
+    <thead><tr><th style="width:40%">Sintoma</th><th>Solução</th></tr></thead>
+    <tr><td>Comando do Hive não aparece</td><td>Copilot app: <code>/bch-…</code> sem o nome do plugin. VS Code: <strong>Developer: Reload Window</strong> e confira a lista de plugins.</td></tr>
+    <tr><td>Digitei <code>/init</code> no app e abriu outra coisa</td><td>É do app. Use <code>/bch-init</code>.</td></tr>
+    <tr><td>"selecione o agente…"</td><td>Chat novo, agente indicado no seletor, repita.</td></tr>
+    <tr><td>Agente aparece, mas não reconhece o Hive</td><td><code>/bch-doctor</code>; se "janela com a versão antiga", Reload Window.</td></tr>
+    <tr><td>"núcleo em .bchive/bin é x e o plugin instalado é y"</td><td><code>/bch-init</code> uma vez.</td></tr>
+    <tr><td>Hooks ignoram o repositório</td><td>A pasta não está registrada nesta máquina (cópia de outra máquina, ou init de outra pessoa): rode o <code>/bch-init</code> nela.</td></tr>
+    <tr><td><code>NÃO COMMITADO</code></td><td><code>bchive arvore</code> mostra o quê; commite ou descarte.</td></tr>
+    <tr><td>Canário: "NENHUM evento registrado"</td><td>Reload Window, <code>/bch-canario</code>.</td></tr>
+    <tr><td>Canário: "FORA DO PERMITIDO"</td><td>Saia do harness Local.</td></tr>
+    <tr><td><code>PENDENTE reusable-ai</code></td><td>Só importa se a squad publica no Vault: instale, ou grave <code>reusableAi.caminho</code> no <code>bchive.json</code>.</td></tr>
+    <tr><td>"esta pasta não é um repositório Git nem contém repositórios"</td><td>Abra a raiz de um repositório, ou a pasta da squad que tem os clones um nível abaixo.</td></tr>
+    <tr><td>"vault.caminho … não é um Vault"</td><td>A pasta precisa do <code>plugin.json</code> do Vault e de <code>vault/</code>.</td></tr>
+    <tr><td>O agente tentou rodar um portão</td><td>O hook nega: rode você o comando mostrado.</td></tr>
+    <tr><td>Verificação recusa o comando no Windows</td><td>Comando com marcador roda sem shell: comece com <code>npx</code>, <code>node</code> ou um <code>.exe</code>, sem pipe nem <code>&amp;&amp;</code> (capítulo 3.1).</td></tr>
+    <tr><td>Verificação acusa erro que já existia</td><td>Confira a <code>classificacao</code> e a linha de base (capítulo 3.1). Pré-existente nunca bloqueia.</td></tr>
+    <tr><td>Agente da squad não aparece como executor</td><td><code>/bch-agentes</code> diz o motivo; <code>agentes corrigir &lt;nome&gt;</code>.</td></tr>
+    <tr><td>Relatório sem tokens</td><td>Capítulo 19.</td></tr>
+    <tr><td>Node abaixo do 22</td><td>Instale 22 ou 24 pelo catálogo, reabra o VS Code.</td></tr>
+  </table>
+</section>
+
+<!-- 22 -->
+<section class="cap">
+  <h1><span class="n">22</span>Comandos do chat, com argumentos</h1>
+  <p class="lede">Os 24 comandos. No VS Code, <code>/bia-credit-hive:bch-…</code>.</p>
+  <table>
+    <thead><tr><th style="width:44%">Comando e argumentos</th><th style="width:22%">Agente</th><th>Para quê</th></tr></thead>
+    <tr><td><code>/bch-init</code></td><td>bchive</td><td>Prepara ou atualiza o repositório (ou os repositórios da pasta da squad), roda o canário</td></tr>
+    <tr><td><code>/bch-canario [conferir | aplicar]</code></td><td>bchive</td><td>Prova de isolamento do revisor</td></tr>
+    <tr><td><code>/bch-squad-audit [--so-repositorio]</code></td><td>bchive</td><td>Auditoria da sua personalização</td></tr>
+    <tr><td><code>/bch-start &lt;o que você quer, em uma frase&gt;</code></td><td>qualquer c/ terminal</td><td>Rota e próximo passo (também na pasta da squad)</td></tr>
+    <tr><td><code>/bch-tour</code></td><td>qualquer c/ terminal</td><td>Passeio guiado</td></tr>
+    <tr><td><code>/bch-doctor</code></td><td>qualquer c/ terminal</td><td>Diagnóstico só de leitura (também na pasta da squad)</td></tr>
+    <tr><td><code>/bch-configurar [verificacao | padroes]</code></td><td>qualquer c/ terminal</td><td>Verificação e padrões do time</td></tr>
+    <tr><td><code>/bch-contexto [perfil | &lt;pastas&gt;]</code></td><td>qualquer c/ terminal</td><td>Perfil do projeto</td></tr>
+    <tr><td><code>/bch-ticket [CHAVE-123 | --limpar]</code></td><td>qualquer c/ terminal</td><td>Ticket da sessão</td></tr>
+    <tr><td><code>/bch-mapa &lt;query "termos" | explain &lt;símbolo&gt; | affected &lt;arquivos&gt; | path &lt;A&gt; &lt;B&gt; | resumo | status&gt;</code></td><td>qualquer c/ terminal</td><td>Mapa do projeto</td></tr>
+    <tr><td><code>/bch-grill &lt;a necessidade&gt;</code></td><td>bchive-discovery</td><td>Dor vira briefing</td></tr>
+    <tr><td><code>/bch-triagem &lt;caminho, #file ou texto do ticket&gt;</code></td><td>bchive-discovery</td><td>Ticket vira briefing</td></tr>
+    <tr><td><code>/bch-prototipo &lt;a pergunta de design&gt;</code></td><td>bchive-discovery</td><td>Protótipo descartável</td></tr>
+    <tr><td><code>/bch-plan &lt;briefing.md&gt; [replanejar: &lt;id&gt;] [rigor: lite]</code></td><td>bchive-plan</td><td>Proposta, fatias, deltas; replaneja</td></tr>
+    <tr><td><code>/bch-review spec &lt;id&gt;</code></td><td>bchive-plan</td><td>Revisão da spec</td></tr>
+    <tr><td><code>/bch-review [estrito] &lt;id&gt;</code></td><td>bchive-implement</td><td>Revisão de código em três eixos</td></tr>
+    <tr><td><code>/bch-implement &lt;id&gt; [N fatias | paralelo]</code></td><td>bchive-implement</td><td>Executa fatias</td></tr>
+    <tr><td><code>/bch-archive &lt;id&gt;</code></td><td>bchive-archive</td><td>Arquiva e escreve o resumo da PR</td></tr>
+    <tr><td><code>/bch-fechar &lt;pasta arquivada&gt; &lt;nº da PR&gt;</code></td><td>bchive-archive</td><td>Registro, notas do Vault, lições</td></tr>
+    <tr><td><code>/bch-lembrar &lt;o que lembrar&gt;</code></td><td>qualquer c/ terminal</td><td>Propõe uma lição</td></tr>
+    <tr><td><code>/bch-agentes [corrigir &lt;nome&gt; | novo &lt;nome&gt; &lt;stack e camada&gt;]</code></td><td>qualquer c/ terminal</td><td>Agentes da squad</td></tr>
+    <tr><td><code>/bch-uso [relatorio | painel | resumo &lt;id&gt; | exportar | verificar-selos] [--de] [--ate]</code></td><td>qualquer c/ terminal</td><td>Uso e adoção</td></tr>
+    <tr><td><code>/bch-vault-plan &lt;pastas&gt; [squad: &lt;squad&gt;] [id: &lt;extração&gt;]</code></td><td>bchive-vault</td><td>Plano da extração</td></tr>
+    <tr><td><code>/bch-vault-extract &lt;extração&gt; [N fatias]</code></td><td>bchive-vault</td><td>Extrai e revisa as notas</td></tr>
+    <tr><td><code>/bch-vault-publish &lt;extração&gt; [vault: &lt;clone&gt;] | checar &lt;clone&gt; | confirmar &lt;nota&gt;</code></td><td>bchive-vault</td><td>Valida, publica, confere, confirma</td></tr>
+  </table>
+  <h2>Os especialistas</h2>
+  <table>
+    <thead><tr><th style="width:34%">Agente</th><th>Papel</th></tr></thead>
+    <tr><td class="k">bchive</td><td>Entrada: prepara, configura, audita, diz o próximo passo. Só orienta.</td></tr>
+    <tr><td class="k">bchive-discovery</td><td>Entrevista e protótipo. Sem busca e sem terminal: não lê código. Na pasta da squad, um briefing por repositório.</td></tr>
+    <tr><td class="k">bchive-plan</td><td>Proposta, fatias, executores; dispara a revisão da spec.</td></tr>
+    <tr><td class="k">bchive-implement</td><td>Coordena as fatias e a revisão de código. Não escreve código.</td></tr>
+    <tr><td class="k">bchive-archive</td><td>Arquiva, resumo da PR, registro, notas do Vault, lições.</td></tr>
+    <tr><td class="k">bchive-vault</td><td>Coordena a extração para o Vault. Não lê código.</td></tr>
+    <tr><td class="k">bchive-implementador · subagente</td><td>Executa uma fatia em contexto limpo.</td></tr>
+    <tr><td class="k">bchive-gf · subagente</td><td>O peixinho: revisor só com leitura e busca.</td></tr>
+    <tr><td class="k">bchive-vault-extrator · subagente</td><td>Escreve as notas de uma fatia do Vault.</td></tr>
+    <tr><td class="k">bchive-vault-revisor · subagente</td><td>Confere cada nota contra as linhas citadas.</td></tr>
+  </table>
+</section>
+
+<!-- 23 -->
+<section class="cap">
+  <h1><span class="n">23</span>Comandos de terminal, com opções</h1>
+  <p class="lede">Da raiz do repositório, no Git Bash. <span class="pill portao">Portão</span> só a pessoa roda; <span class="pill agente">Agente</span> o agente roda por você, e está aqui para você entender ou repetir.</p>
+  <h2>bchive (node .bchive/bin/bchive.mjs)</h2>
+  <table>
+    <thead><tr><th style="width:56%">Comando</th><th>O que faz</th></tr></thead>
+    <tr><td><code>estado [--json]</code></td><td>Fase de cada mudança aberta (na pasta da squad, pelo script do plugin: uma linha por repositório)</td></tr>
+    <tr><td><code>proximo [id] [--json]</code></td><td>Bloco "Próximo passo"</td></tr>
+    <tr><td><code>init [--corrigir] [--json]</code></td><td>Confere a preparação; corrige o que é seguro</td></tr>
+    <tr><td><code>doctor [--json]</code></td><td>Diagnóstico só de leitura (na pasta da squad, pelo script do plugin: resumo de cada repositório)</td></tr>
+    <tr><td><code>doctor --remover-git-hooks</code></td><td>Tira dos hooks do Git só os blocos do mapa (o resto de cada hook fica)</td></tr>
+    <tr><td><code>tour [1-6 | limpar]</code></td><td>Passeio guiado</td></tr>
+    <tr><td><code>ticket [CHAVE-123 | --limpar]</code></td><td>Ticket da sessão</td></tr>
+    <tr><td><code>briefing &lt;caminho&gt; | --de &lt;id&gt;</code></td><td>Confere seções e insumos do briefing</td></tr>
+    <tr><td><code>validar [id]</code> <span class="pill agente">Agente</span></td><td>Portões mecânicos do plano</td></tr>
+    <tr><td><code>fatias &lt;id&gt; [--gravar] [--json | --todo]</code></td><td>Grafo de fatias, o que pode rodar junto</td></tr>
+    <tr><td><code>ponto-de-partida &lt;base&gt;</code> <span class="pill agente">Agente</span></td><td>Início sugerido e trabalho que já existe na branch</td></tr>
+    <tr><td><code>pacote-revisao &lt;id&gt; &lt;alvo&gt;</code> <span class="pill agente">Agente</span></td><td>Pacote do revisor; teto de 2 reprovações</td></tr>
+    <tr><td><code>gravar-veredito &lt;id&gt; &lt;alvo&gt; --de &lt;rascunho&gt;</code> <span class="pill agente">Agente</span></td><td>Grava o veredito, nunca sobrescreve</td></tr>
+    <tr><td><code>aprovar-spec &lt;id&gt; --por &lt;nome&gt; [--apesar "motivo"]</code> <span class="pill portao">Portão</span></td><td>Aprova a spec</td></tr>
+    <tr><td><code>rodada-extra &lt;id&gt; &lt;alvo&gt; --por &lt;nome&gt;</code> <span class="pill portao">Portão</span></td><td>Uma rodada além do teto</td></tr>
+    <tr><td><code>reivindicar &lt;id&gt; &lt;NN…&gt;</code> <span class="pill agente">Agente</span></td><td>Marca as fatias da sessão</td></tr>
+    <tr><td><code>conferir-toca &lt;id&gt; [--liberar]</code></td><td>Alterados contra o <code>Toca:</code></td></tr>
+    <tr><td><code>arvore</code></td><td>O que está fora de commit</td></tr>
+    <tr><td><code>aceitar-revisao &lt;id&gt; --por &lt;nome&gt; --apesar "motivo"</code> <span class="pill portao">Portão</span></td><td>Aceita eixo reprovado neste HEAD</td></tr>
+    <tr><td><code>arquivar &lt;id&gt; [--conferir]</code> <span class="pill agente">Agente</span></td><td>Precondições e arquivamento</td></tr>
+    <tr><td><code>qa-ok &lt;pasta|id&gt; --por &lt;QA&gt; --ambiente &lt;amb&gt; --resultado "texto"</code> <span class="pill portao">Portão</span></td><td>OK de quem testou</td></tr>
+    <tr><td><code>conhecimento &lt;id&gt; --pr &lt;número&gt;</code> <span class="pill agente">Agente</span></td><td>Registro em <code>conhecimento/</code>, depois do qa-ok</td></tr>
+    <tr><td><code>notas &lt;id&gt; [&lt;nota.md&gt;…]</code> <span class="pill agente">Agente</span></td><td>Normaliza e valida as notas OKF da mudança</td></tr>
+    <tr><td><code>descartar &lt;id&gt; [--com-briefing] [--aplicar]</code> <span class="pill portao">Portão</span></td><td>Apaga a mudança (prévia sem <code>--aplicar</code>)</td></tr>
+    <tr><td><code>contexto &lt;pastas&gt; | --perfil [--gravar]</code></td><td>Perfil e lições das pastas</td></tr>
+    <tr><td><code>licoes propor|propostas|aprovar|rejeitar|para|sinais|listar|revisar</code></td><td>Lições (capítulo 16); <code>aprovar</code> é portão</td></tr>
+    <tr><td><code>agentes [--json]</code> · <code>agentes corrigir &lt;nome|--todos&gt; [--aplicar]</code> · <code>agentes novo &lt;nome&gt; --stack "…" [--usuario]</code></td><td>Agentes da squad</td></tr>
+    <tr><td><code>executores [registrar --de &lt;arquivo&gt; | conferir [nome]]</code></td><td>Executores de fatia</td></tr>
+    <tr><td><code>configurar verificacao|padroes …</code></td><td>Mesmo que <code>configurar.mjs</code></td></tr>
+    <tr><td><code>canario preparar|conferir|aplicar</code></td><td>Partes do canário</td></tr>
+    <tr><td><code>squad-audit [--usuario]</code></td><td>Auditoria (parte mecânica)</td></tr>
+    <tr><td><code>estrito &lt;id&gt; &lt;alvo&gt;</code></td><td>Revisor no Copilot CLI (experimental)</td></tr>
+    <tr><td><code>hash &lt;caminho…&gt;</code></td><td>Hash do Git sem gravar</td></tr>
+  </table>
+  <h2>O init do plugin (o agente bchive roda)</h2>
+  <table>
+    <thead><tr><th style="width:56%">Opção de <code>scripts/init.mjs</code></th><th>O que faz</th></tr></thead>
+    <tr><td><code>--repo &lt;pasta&gt;</code> (uma por repositório)</td><td>Na pasta da squad: prepara os repositórios escolhidos</td></tr>
+    <tr><td><code>--git-hooks</code></td><td>Liga os hooks do Git do mapa. Só com o sim do dev</td></tr>
+    <tr><td><code>--aceitar-verificacao</code></td><td>Aceita os comandos de verificação que o plugin não propôs. Só com o sim do dev</td></tr>
+  </table>
+  <h2>Outros scripts em .bchive/bin/</h2>
+  <table>
+    <thead><tr><th style="width:56%">Comando</th><th>O que faz</th></tr></thead>
+    <tr><td><code>verificar.mjs &lt;id&gt; [--so lint,tipos] [--todos]</code></td><td>Verificação só no que mudou</td></tr>
+    <tr><td><code>verificar.mjs baseline &lt;id&gt;</code></td><td>Grava a linha de base</td></tr>
+    <tr><td><code>verificar.mjs provar [--config &lt;arquivo&gt;]</code></td><td>Roda cada comando uma vez por camada</td></tr>
+    <tr><td><code>configurar.mjs verificacao [--provar | --gravar]</code></td><td>Propõe, prova e grava o <code>verificacao.json</code></td></tr>
+    <tr><td><code>configurar.mjs padroes [--gravar]</code></td><td>Mapa de padrões; grava o rascunho</td></tr>
+    <tr><td><code>contexto.mjs &lt;pastas&gt;</code> · <code>--perfil [&lt;pastas&gt;]</code> · <code>--perfil --gravar [--substituir]</code></td><td>Perfil do projeto</td></tr>
+    <tr><td><code>mapear-padroes.mjs [raiz] [--saida &lt;arquivo&gt;]</code></td><td>Contagem dos jeitos de fazer (Angular)</td></tr>
+    <tr><td><code>auditar.mjs [--usuario] [--json]</code></td><td>Auditoria da personalização</td></tr>
+    <tr><td><code>tour.mjs [1-6 | limpar]</code></td><td>Passeio</td></tr>
+    <tr><td><code>eval-revisor.mjs montar &lt;pasta&gt; | pontuar &lt;pasta&gt;</code></td><td>Avaliação do revisor</td></tr>
+    <tr><td><code>bchivemap.mjs build | atualizar | resumo | explain | path | affected | query | status | git-hooks [--remover] [--budget N]</code></td><td>Mapa (capítulo 18)</td></tr>
+    <tr><td><code>okf.mjs inventario | plano | aprovar-plano | pacote | concluir | revisao | estado | checar | checar-vault | publicar | confirmar</code></td><td>Vault (capítulo 15); <code>aprovar-plano</code> e <code>confirmar</code> são portões</td></tr>
+    <tr><td><code>uso.mjs importar | relatorio | painel | resumo | exportar | selar | verificar-selos</code></td><td>Uso (capítulo 19)</td></tr>
+    <tr><td><code>licoes.mjs …</code></td><td>Mesmo que <code>bchive licoes</code></td></tr>
+  </table>
+  <h2>Os 8 portões humanos</h2>
+  <table>
+    <thead><tr><th style="width:5%">#</th><th style="width:25%">Portão</th><th>Comando</th><th style="width:16%">Quem</th></tr></thead>
+    <tr><td>1</td><td class="k">Aprovar a spec</td><td><code>bchive aprovar-spec &lt;id&gt; --por "Nome" [--apesar "motivo"]</code></td><td>dev ou tech lead</td></tr>
+    <tr><td>2</td><td class="k">Aceitar revisão reprovada</td><td><code>bchive aceitar-revisao &lt;id&gt; --por "Nome" --apesar "motivo"</code></td><td>tech lead</td></tr>
+    <tr><td>3</td><td class="k">Liberar rodada extra</td><td><code>bchive rodada-extra &lt;id&gt; &lt;alvo&gt; --por "Nome"</code></td><td>tech lead</td></tr>
+    <tr><td>4</td><td class="k">OK do QA</td><td><code>bchive qa-ok &lt;pasta&gt; --por --ambiente --resultado</code></td><td>QA</td></tr>
+    <tr><td>5</td><td class="k">Aprovar uma lição</td><td><code>bchive licoes aprovar P-n --por "Nome"</code></td><td>dev ou tech lead</td></tr>
+    <tr><td>6</td><td class="k">Descartar uma mudança</td><td><code>bchive descartar &lt;id&gt; --aplicar</code></td><td>dev</td></tr>
+    <tr><td>7</td><td class="k">Aprovar o plano do Vault</td><td><code>okf aprovar-plano &lt;extração&gt; --por &lt;login&gt;</code></td><td>dev</td></tr>
+    <tr><td>8</td><td class="k">Confirmar uma nota</td><td><code>okf confirmar &lt;nota&gt; --por &lt;login&gt;</code></td><td>PO, PM ou tech lead</td></tr>
+  </table>
+</section>
+
+<!-- 24 -->
+<section class="cap">
+  <h1><span class="n">24</span>Arquivos e configurações</h1>
+  <h2>O que fica onde</h2>
+  <table>
+    <thead><tr><th style="width:46%">Caminho</th><th>Conteúdo</th><th style="width:10%">Git</th></tr></thead>
+    <tr><td><code>.bchive/bin/</code>, <code>.bchive/referencias/</code></td><td>Núcleo e contrato copiados do plugin</td><td>não</td></tr>
+    <tr><td><code>.bchive/bchive.json</code></td><td>Configuração do Hive no repositório</td><td>não</td></tr>
+    <tr><td><code>.bchive/verificacao.json</code>, <code>padroes.md</code>, <code>executores.json</code>, <code>glossario.md</code></td><td>Arquivos do time</td><td>não</td></tr>
+    <tr><td><code>.bchive/briefings/&lt;TICKET&gt;-&lt;assunto&gt;/briefing.md</code></td><td>Briefing</td><td>não</td></tr>
+    <tr><td><code>.bchive/changes/&lt;id&gt;/proposta.md</code>, <code>design.md</code>, <code>deltas.md</code></td><td>O acordo</td><td>não</td></tr>
+    <tr><td><code>.bchive/changes/&lt;id&gt;/tarefas/NN-*.md</code>, <code>index.md</code>, <code>sobreposicoes.md</code></td><td>Fatias, grafo, cartões de decisão</td><td>não</td></tr>
+    <tr><td><code>.bchive/changes/&lt;id&gt;/pacotes/</code>, <code>revisao-spec/</code>, <code>revisao/</code></td><td>Pacotes e vereditos</td><td>não</td></tr>
+    <tr><td><code>.bchive/changes/&lt;id&gt;/resumo.md</code></td><td>Descrição da PR</td><td>não</td></tr>
+    <tr><td><code>.bchive/changes/archive/AAAA-MM-DD-&lt;id&gt;/</code></td><td>Mudanças terminadas (imutáveis; só o <code>QA.md</code> entra)</td><td>não</td></tr>
+    <tr><td><code>.bchive/specs/</code>, <code>.bchive/decisoes/</code></td><td>O que o sistema faz hoje e por quê</td><td>não</td></tr>
+    <tr><td><code>.bchive/mapa/</code>, <code>.bchive/estado/</code>, <code>.bchive/vault/</code></td><td>Mapa, estado e rascunhos da extração</td><td>não</td></tr>
+    <tr><td>Pasta da squad: <code>.bchive/mapa/resumo.md</code>, <code>.bchive/estado/workspace.json</code></td><td>Só dados: o que existe em cada repositório e o que o init achou</td><td>fora de Git</td></tr>
+    <tr><td><code>conhecimento/&lt;data&gt;-&lt;ticket&gt;.md</code></td><td>Registro de cada mudança</td><td>sim</td></tr>
+    <tr><td><code>conhecimento/notas/</code></td><td>Notas para o Vault</td><td>sim</td></tr>
+    <tr><td><code>conhecimento/licoes/</code></td><td>Lições aprovadas</td><td>sim</td></tr>
+    <tr><td><code>conhecimento/projeto/perfil.md</code></td><td>Perfil do projeto</td><td>sim</td></tr>
+    <tr><td><code>~/.bchive/uso/</code></td><td>Dados de uso da máquina</td><td>fora do repo</td></tr>
+    <tr><td><code>~/.bchive/confianca/</code></td><td>Registro das pastas que o init desta máquina preparou (os hooks só valem nelas)</td><td>fora do repo</td></tr>
+  </table>
+  <div class="callout"><b class="t">Regra fixa</b><p>No repositório do produto só sobe <code>conhecimento/</code>. <code>.bchive/</code> fica no <code>.git/info/exclude</code>; <code>.github/</code> nunca é versionado.</p></div>
+  <h2>.bchive/bchive.json</h2>
+  <table>
+    <thead><tr><th style="width:36%">Chave</th><th style="width:20%">Padrão</th><th>Para quê</th></tr></thead>
+    <tr><td><code>ticket.padrao</code></td><td><code>[A-Z][A-Z0-9]+-\d+</code></td><td>Formato da chave do ticket</td></tr>
+    <tr><td><code>ticket.noId</code></td><td><code>obrigatorio</code></td><td>Ticket no id de toda mudança</td></tr>
+    <tr><td><code>revisaoIsolada.tetoRodadas</code></td><td><code>2</code></td><td>Reprovações seguidas antes da decisão humana</td></tr>
+    <tr><td><code>revisaoIsolada.modoEstrito</code></td><td><code>false</code></td><td>Revisor isolado de instruções pessoais</td></tr>
+    <tr><td><code>revisaoIsolada.conferirPacote</code></td><td><code>off</code></td><td>Ligado pelo <code>canario aplicar</code></td></tr>
+    <tr><td><code>mapa.primeiroAntesDeBusca</code></td><td><code>negar-uma-vez</code></td><td>Mapa antes da primeira busca</td></tr>
+    <tr><td><code>mapa.orcamentoSaida</code></td><td><code>2000</code></td><td>Caracteres por consulta ao mapa</td></tr>
+    <tr><td><code>uso.coletar</code> · <code>uso.inativoMin</code></td><td><code>true</code> · <code>5</code></td><td>Relatório de uso; minutos de pausa</td></tr>
+    <tr><td><code>qa.exigir</code></td><td><code>true</code></td><td>OK do QA antes de fechar</td></tr>
+    <tr><td><code>instrucoes.doTime</code></td><td><code>[]</code></td><td>Arquivos de regra que a revisão pode usar para bloquear</td></tr>
+    <tr><td><code>conhecimento</code></td><td><code>conhecimento/</code></td><td>Pasta versionada</td></tr>
+    <tr><td><code>vault.caminho</code> · <code>clone</code> · <code>tribo</code></td><td>—</td><td>Onde está o Vault</td></tr>
+    <tr><td><code>reusableAi.caminho</code></td><td>—</td><td>Pasta do reusable-ai (só para o fluxo do Vault)</td></tr>
+    <tr><td><code>modelos.&lt;fase&gt;</code></td><td>—</td><td>Modelo sugerido por fase</td></tr>
+  </table>
+  <h2>Glossário rápido</h2>
+  <table>
+    <tr><td class="k" style="width:28%">Especialista / manual</td><td>Agente / skill (<code>/comando</code>).</td></tr>
+    <tr><td class="k">Mudança</td><td>Uma entrega com ticket, em <code>.bchive/changes/&lt;id&gt;/</code>.</td></tr>
+    <tr><td class="k">Fatia</td><td>Pedaço vertical que demonstra um comportamento e cabe numa sessão.</td></tr>
+    <tr><td class="k">Toca / Ponteiros / Demonstra</td><td>Arquivos que a fatia pode alterar / o que o executor lê / o comportamento que prova que ficou pronta.</td></tr>
+    <tr><td class="k">Peixinho / elefante</td><td>Revisor sem contexto / quem tem o contexto todo.</td></tr>
+    <tr><td class="k">Eixos</td><td><code>spec</code>, <code>padroes</code>, <code>plantao</code>.</td></tr>
+    <tr><td class="k">Rigor Lite / Full</td><td>Padrão / com <code>design.md</code> e cinco revisões, só com gatilho.</td></tr>
+    <tr><td class="k">Canário</td><td>Prova do isolamento do revisor e dos hooks.</td></tr>
+    <tr><td class="k">Portão humano</td><td>Decisão só de uma pessoa, no próprio terminal.</td></tr>
+    <tr><td class="k">Como resolver</td><td>Bloco do init e do doctor: quem faz, onde e o comando de cada item que não está ok.</td></tr>
+    <tr><td class="k">Pasta da squad (workspace)</td><td>Pasta fora de Git com vários repositórios preparados; guarda só dados.</td></tr>
+    <tr><td class="k">Vault / OKF 0.2</td><td>Base de conhecimento da tribo / o formato das notas.</td></tr>
+    <tr><td class="k">Lição</td><td>Aprendizado aprovado e versionado em <code>conhecimento/licoes/</code>.</td></tr>
+  </table>
+</section>
+
+<!-- 25 -->
+<section class="cap">
+  <h1><span class="n">25</span>Cola de uma página</h1>
+  <table>
+    <thead><tr><th style="width:16%">Passo</th><th style="width:18%">Onde</th><th>Comando</th><th style="width:22%">Termina quando</th></tr></thead>
+    <tr><td class="k">Preparar (1x)</td><td>bchive</td><td><code>/bch-init</code> · <code>/bch-configurar</code></td><td>init sem GRAVE, canário ok</td></tr>
+    <tr><td class="k">Branch</td><td>Git Bash</td><td><code>git switch -c feature/ABC-123-assunto</code></td><td>branch com ticket</td></tr>
+    <tr><td class="k">Intenção</td><td>qualquer</td><td><code>/bch-start &lt;pedido&gt;</code></td><td>rota confirmada</td></tr>
+    <tr><td class="k">Discovery</td><td>bchive-discovery</td><td><code>/bch-triagem</code> · <code>/bch-grill</code> · <code>/bch-prototipo</code></td><td>briefing salvo</td></tr>
+    <tr><td class="k">Plano</td><td>bchive-plan</td><td><code>/bch-plan &lt;briefing.md&gt;</code></td><td>revisão da spec aprovada</td></tr>
+    <tr><td class="k"><span class="pill portao">Você</span></td><td>Git Bash</td><td><code>bchive aprovar-spec &lt;id&gt; --por "Nome"</code></td><td>spec aprovada</td></tr>
+    <tr><td class="k">Implementar</td><td>bchive-implement</td><td><code>/bch-implement &lt;id&gt;</code></td><td>fatia verificada</td></tr>
+    <tr><td class="k"><span class="pill portao">Você</span></td><td>Git Bash</td><td><code>git add …</code> · <code>git commit -F - &lt;&lt;'EOF'</code></td><td>uma vez por fatia</td></tr>
+    <tr><td class="k">Revisão</td><td>mesmo chat</td><td>sozinha · <code>/bch-review &lt;id&gt;</code></td><td>3 eixos APROVADO</td></tr>
+    <tr><td class="k">Archive</td><td>bchive-archive</td><td><code>/bch-archive &lt;id&gt;</code></td><td><code>resumo.md</code> pronto</td></tr>
+    <tr><td class="k"><span class="pill portao">Você</span></td><td>GitHub</td><td><code>git push</code> · abrir a PR</td><td>PR aberta</td></tr>
+    <tr><td class="k">QA</td><td>Git Bash</td><td><code>bchive qa-ok &lt;pasta&gt; --por --ambiente --resultado</code></td><td>OK registrado</td></tr>
+    <tr><td class="k">Fechar</td><td>bchive-archive</td><td><code>/bch-fechar &lt;pasta&gt; &lt;nº PR&gt;</code></td><td>registro e notas</td></tr>
+    <tr><td class="k"><span class="pill portao">Você</span></td><td>Git Bash</td><td>commit de <code>conhecimento/</code> · merge</td><td>entregue</td></tr>
+  </table>
+  <div class="duas">
+    <div class="box"><h3>Perdido?</h3>
+      <table>
+        <tr><td>Que fase?</td><td><code>bchive estado</code></td></tr>
+        <tr><td>O que faço agora?</td><td><code>bchive proximo</code></td></tr>
+        <tr><td>Algo quebrado?</td><td><code>/bch-doctor</code> e o Como resolver</td></tr>
+        <tr><td>Sem commit?</td><td><code>bchive arvore</code></td></tr>
+        <tr><td>Ver sem risco?</td><td><code>/bch-tour</code></td></tr>
+        <tr><td>Vários repositórios?</td><td><code>/bch-start</code> na pasta da squad</td></tr>
+      </table></div>
+    <div class="box"><h3>Nunca</h3>
+      <ul class="lista nunca">
+        <li>Pedir ao agente que rode um portão</li>
+        <li>Versionar <code>.bchive/</code> ou <code>.github/</code></li>
+        <li>Encadear fases no mesmo chat</li>
+        <li>Usar o harness Local</li>
+        <li>Código, dado pessoal ou segredo numa nota</li>
+      </ul></div>
+  </div>
+</section>
+
+</body>
+</html>
