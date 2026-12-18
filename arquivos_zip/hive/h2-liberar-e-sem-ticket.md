@@ -1,14 +1,9 @@
 # Entrega h2-liberar-e-sem-ticket · portão `liberar`, mudança sem ticket, discovery em rodada e `init --simular`
 
-**Contém a H1.** A entrega é relativa à main do banco de hoje, então o zip traz também os arquivos da
-`h1-padroes-e-vault`. Dois caminhos:
+A H1 já está na main do banco (PR #24, com a revisão do Copilot). Este zip foi gerado de novo em 17/12, 21:03 (já com a revisão do Copilot da PR da H2),
+relativo a essa main: traz só o que é da H2. Não use um zip anterior a esse.
 
-- **Uma PR depois da outra (recomendado):** abra a PR da H1 primeiro (o `.md` dela). Depois do merge, aplique este
-  zip numa branch a partir da main atualizada: o `git status` vai mostrar só o que é da H2.
-- **Uma PR só:** aplique este zip direto. A PR leva as duas frentes; use o título e a descrição daqui e acrescente
-  a descrição da H1.
-
-Zip: `h2-liberar-e-sem-ticket.zip` (35 arquivos, nada a remover). Os comandos supõem o zip em `~/Downloads`;
+Zip: `h2-liberar-e-sem-ticket.zip` (33 arquivos, nada a remover). Os comandos supõem o zip em `~/Downloads`;
 se estiver em outro lugar, troque o caminho em `ZIP=`.
 
 > **ATENÇÃO, mudança que quebra:** o portão antes do fechar mudou de nome e ganhou `--papel`. O comando antigo não
@@ -54,7 +49,7 @@ node testes/smoke.mjs --so "H2:"
 git status --short
 ```
 
-Esperado (aplicando depois do merge da H1): exatamente estes 34 arquivos com `M` (33 do zip e o `plugin.json`):
+Esperado: exatamente estes 34 arquivos com `M` (33 do zip e o `plugin.json`):
 
 ```
  M README.md
@@ -92,9 +87,6 @@ Esperado (aplicando depois do merge da H1): exatamente estes 34 arquivos com `M`
  M testes/smoke.mjs
  M plugin.json
 ```
-
-Aplicando sem a H1 na main, aparecem também os arquivos da H1 que não estão acima (`scripts/core/lib/vault-contexto.mjs`
-e `com.github.copilot/agents/bchive-discovery.agent.md`).
 
 ## 3. Commit e push
 
